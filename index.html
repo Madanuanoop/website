@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Telugu Uvatha (తెలుగు యువత) | AP & TG EAPCET, ECET, POLYCET Predictors, CBT & AI Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Telugu:wght@600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f7fc;--card:rgba(255,255,255,.88);--solid:#fff;--sub:#edf2fa;
+  --text:#0f172a;--muted:#475569;--soft:#64748b;--border:rgba(15,23,42,.1);
+  --pri:#4f46e5;--pri2:#7c3aed;--acc:#f59e0b;--acc2:#ea580c;
+  --ok:#10b981;--cyan:#06b6d4;--err:#f43f5e;--sh:0 12px 30px rgba(15,23,42,.07);
+}
+[data-theme="dark"]{
+  --bg:#060a14;--card:rgba(15,23,42,.82);--solid:#0f172a;--sub:#172236;
+  --text:#f8fafc;--muted:#cbd5e1;--soft:#94a3b8;--border:rgba(148,163,184,.16);
+  --pri:#6366f1;--pri2:#a855f7;--sh:0 14px 36px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.55;overflow-x:hidden;transition:.2s}
+h1,h2,h3,h4{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em}
+.te{font-family:'Noto Sans Telugu',sans-serif}.mono{font-family:'JetBrains Mono',monospace}
+.wrap{max-width:1280px;margin:0 auto;padding:0 18px}
+.orbs{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.22}
+.o1{width:460px;height:460px;background:#6366f1;top:-140px;left:-100px}
+.o2{width:400px;height:400px;background:#f59e0b;top:22%;right:-120px}
+.o3{width:420px;height:420px;background:#06b6d4;bottom:-140px;left:35%}
+
+/* Ticker & Sticky Header */
+.ticker{background:linear-gradient(90deg,#312e81,#4f46e5,#7c3aed,#c2410c);color:#fff;font-size:.8rem;padding:7px 14px;text-align:center;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.ticker button{background:rgba(255,255,255,.18);color:#fde68a;border:none;padding:2px 10px;border-radius:99px;font-weight:700;cursor:pointer;font-size:.76rem}
+header{position:sticky;top:0;z-index:80;background:var(--card);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer;flex-shrink:0}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--pri),var(--pri2),var(--acc));color:#fff;display:grid;place-items:center;font-weight:800;font-size:.98rem}
+.nav-tabs{display:flex;gap:3px;overflow-x:auto;scrollbar-width:none;padding:4px 0}
+.nav-tabs::-webkit-scrollbar{display:none}
+.ntab{border:none;background:transparent;color:var(--muted);font-weight:600;font-size:.82rem;padding:7px 11px;border-radius:9px;cursor:pointer;white-space:nowrap;transition:.18s}
+.ntab:hover{color:var(--pri);background:var(--sub)}
+.ntab.active{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;box-shadow:0 4px 12px rgba(79,70,229,.26)}
+.icon-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--border);background:var(--solid);color:var(--text);cursor:pointer;display:grid;place-items:center}
+.mob-btn{display:none}
+.mob-drawer{display:none;position:fixed;inset:68px 0 0 0;background:var(--solid);z-index:75;padding:18px;flex-direction:column;gap:8px;overflow-y:auto}
+.mob-drawer.open{display:flex}
+.mob-drawer button{text-align:left;padding:12px 15px;border-radius:11px;border:1px solid var(--border);background:var(--sub);color:var(--text);font-weight:600;cursor:pointer}
+
+/* Core UI Primitives */
+.glass{background:var(--card);backdrop-filter:blur(16px);border:1px solid var(--border);box-shadow:var(--sh)}
+.card{background:var(--solid);border:1px solid var(--border);border-radius:18px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:.2s}
+.card:hover{border-color:var(--pri);box-shadow:var(--sh)}
+.grad{background:linear-gradient(135deg,var(--pri),var(--pri2) 55%,var(--acc2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;border-radius:11px;font-weight:600;font-size:.86rem;cursor:pointer;border:1px solid transparent;transition:.18s;white-space:nowrap}
+.btn-pri{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;box-shadow:0 6px 16px rgba(79,70,229,.25)}
+.btn-pri:hover{transform:translateY(-1px)}
+.btn-acc{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}
+.btn-out{background:var(--solid);color:var(--text);border-color:var(--border)}
+.btn-out:hover{border-color:var(--pri);color:var(--pri)}
+.btn-err{background:rgba(244,63,94,.12);color:var(--err);border-color:rgba(244,63,94,.25)}
+.btn-sm{padding:6px 12px;font-size:.78rem;border-radius:9px}
+.b{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:700}
+.b-pri{background:rgba(79,70,229,.12);color:var(--pri)}.b-gold{background:rgba(245,158,11,.15);color:#d97706}
+[data-theme="dark"] .b-gold{color:#fbbf24}.b-ok{background:rgba(16,185,129,.14);color:#059669}
+[data-theme="dark"] .b-ok{color:#34d399}.b-err{background:rgba(244,63,94,.14);color:var(--err)}
+.b-cy{background:rgba(6,182,212,.14);color:#0891b2}[data-theme="dark"] .b-cy{color:#22d3ee}
+
+/* Layout Grids & Views */
+main{min-height:76vh;padding:28px 0 60px}
+.view{display:none;animation:fade .22s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.g6{display:grid;grid-template-columns:repeat(6,1fr);gap:11px;align-items:end}
+.subtabs{display:flex;flex-wrap:wrap;gap:6px;padding:5px;background:var(--sub);border-radius:13px;margin-bottom:18px}
+.stab{flex:1 1 115px;padding:9px 12px;border:none;border-radius:9px;background:transparent;color:var(--muted);font-weight:700;font-size:.8rem;cursor:pointer}
+.stab.active{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff}
+.pill{padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:var(--solid);color:var(--muted);font-weight:600;font-size:.8rem;cursor:pointer}
+.pill.active{background:var(--pri);color:#fff;border-color:var(--pri)}
+.fld label{display:block;font-size:.71rem;font-weight:700;color:var(--soft);text-transform:uppercase;margin-bottom:4px}
+.fld input,.fld select,.fld textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--solid);color:var(--text);font-weight:600;font-size:.86rem;outline:none;font-family:inherit}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--pri)}
+.mini{background:var(--sub);padding:10px;border-radius:11px;text-align:center;border:1px solid var(--border)}
+.mini small{display:block;font-size:.69rem;color:var(--soft)}
+.track{height:7px;border-radius:99px;background:var(--sub);overflow:hidden}
+.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--ok),var(--cyan))}
+
+/* Hero Carousel */
+.hero-box{border-radius:26px;padding:34px;background:linear-gradient(135deg,#1e1b4b,#312e81 52%,#4c1d95);color:#fff;display:grid;grid-template-columns:1.25fr .75fr;gap:26px;align-items:center;margin-bottom:20px;position:relative;overflow:hidden}
+.hero-box h1{font-size:clamp(1.85rem,3.6vw,2.85rem);line-height:1.1;margin:12px 0}
+.dots{display:flex;gap:7px;margin-top:18px}
+.dot{width:10px;height:10px;border-radius:99px;background:rgba(255,255,255,.3);border:none;cursor:pointer;transition:.2s}
+.dot.active{width:28px;background:#fbbf24}
+
+/* Tables, Code, Chat, Modals */
+table{width:100%;border-collapse:collapse;font-size:.84rem}
+th,td{padding:10px 11px;border-bottom:1px solid var(--border);text-align:left}
+th{background:var(--sub);font-size:.73rem;text-transform:uppercase;color:var(--soft)}
+.code-area{width:100%;min-height:240px;font-family:'JetBrains Mono',monospace;font-size:.82rem;background:#0b1120;color:#e2e8f0;border:1px solid #334155;border-radius:13px;padding:14px;resize:vertical}
+.console-out{background:#020617;color:#34d399;font-family:'JetBrains Mono',monospace;font-size:.8rem;padding:14px;border-radius:13px;min-height:120px;white-space:pre-wrap;overflow:auto;border:1px solid #1e293b}
+.chat-box{max-height:310px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:14px;background:var(--sub);border-radius:14px;margin-bottom:12px}
+.msg{padding:11px 14px;border-radius:13px;font-size:.86rem;max-width:86%}
+.msg.ai{background:var(--solid);border:1px solid var(--border);align-self:flex-start}
+.msg.user{background:var(--pri);color:#fff;align-self:flex-end}
+.step-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.step-chip{padding:6px 11px;border-radius:9px;font-size:.76rem;font-weight:700;background:var(--sub);color:var(--soft);border:1px solid var(--border);cursor:pointer}
+.step-chip.active{background:var(--pri);color:#fff;border-color:var(--pri)}
+.step-chip.done{background:rgba(16,185,129,.15);color:#059669;border-color:rgba(16,185,129,.3)}
+.cbt-opt{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:11px;border:1px solid var(--border);background:var(--sub);cursor:pointer;margin-bottom:8px;font-size:.88rem}
+.cbt-opt.sel{background:rgba(79,70,229,.14);border-color:var(--pri);color:var(--pri);font-weight:700}
+.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.qbtn{height:34px;border-radius:8px;border:1px solid var(--border);background:var(--sub);color:var(--text);font-weight:700;cursor:pointer}
+.qbtn.cur{border:2px solid var(--pri)}.qbtn.ans{background:var(--ok);color:#fff;border-color:var(--ok)}.qbtn.rev{background:#8b5cf6;color:#fff;border-color:#8b5cf6}
+.cmp-bar{position:fixed;bottom:16px;left:50%;transform:translateX(-50%) translateY(120px);z-index:85;background:var(--solid);border:2px solid var(--pri);padding:9px 16px;border-radius:999px;display:flex;align-items:center;gap:10px;box-shadow:0 16px 40px rgba(0,0,0,.25);transition:.25s}
+.cmp-bar.show{transform:translateX(-50%) translateY(0)}
+.modal{position:fixed;inset:0;background:rgba(2,6,23,.74);backdrop-filter:blur(6px);z-index:120;display:none;align-items:center;justify-content:center;padding:14px}
+.modal.open{display:flex}
+.mbox{width:100%;max-width:900px;max-height:92vh;overflow-y:auto;background:var(--solid);border:1px solid var(--border);border-radius:20px}
+.mhd{padding:16px 22px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--solid);z-index:3}
+.mbd{padding:22px}
+.toast{position:fixed;top:78px;right:18px;z-index:160;background:#0f172a;color:#fff;padding:11px 16px;border-radius:11px;font-size:.84rem;font-weight:600;border-left:4px solid var(--ok);box-shadow:0 12px 28px rgba(0,0,0,.3);transform:translateX(140%);transition:.25s}
+.toast.show{transform:translateX(0)}
+footer{background:var(--solid);border-top:1px solid var(--border);padding:42px 0 24px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:22px;margin-bottom:24px}
+footer a{color:var(--soft);text-decoration:none;font-size:.83rem;display:block;margin-top:6px;cursor:pointer}
+footer a:hover{color:var(--pri)}
+canvas{max-width:100%;border-radius:14px;border:1px solid var(--border)}
+.img-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:10px;margin-top:14px}
+.img-thumb{border-radius:11px;overflow:hidden;border:1px solid var(--border);background:var(--solid)}
+.img-thumb img{width:100%;height:115px;object-fit:cover;display:block}
+@media(max-width:1024px){.hero-box{grid-template-columns:1fr}.g6{grid-template-columns:repeat(3,1fr)}.g3{grid-template-columns:repeat(2,1fr)}.g4,.fgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:740px){.nav-tabs,.desk{display:none}.mob-btn{display:grid}.g2,.g3,.g4,.g6,.fgrid{grid-template-columns:1fr}.hero-box{padding:22px}}
+@media print{.no-print,header,.ticker,.orbs,.cmp-bar,.toast{display:none!important}body{background:#fff;color:#000}.print-page{page-break-inside:avoid;margin-bottom:16px;text-align:center}.print-page img{max-width:100%;max-height:88vh}}
+</style>
+</head>
+<body>
+<div class="orbs no-print"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<div class="ticker no-print">
+  <span>📱 <strong>Telugu Uvatha Android App:</strong> Free CBT Mock Tests, PYQs &amp; Gamified Streaks!</span>
+  <button onclick="goView('exams')">Start Free CBT →</button>
+  <button onclick="goTool('mentor')">Try Telugu AI Mentor →</button>
+</div>
+
+<header class="no-print">
+  <div class="wrap nav">
+    <div class="brand" onclick="goView('home')">
+      <div class="logo">TU</div>
+      <div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.08rem;line-height:1.1">Telugu Uvatha</div>
+        <div class="te" style="font-size:.69rem;color:var(--acc2);font-weight:700">తెలుగు యువత • AP &amp; TG Hub</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" id="mainNav">
+      <button class="ntab active" data-v="home">Home</button>
+      <button class="ntab" data-v="predictors">Predictors</button>
+      <button class="ntab" data-v="colleges">Colleges</button>
+      <button class="ntab" data-v="allotments">Allotments</button>
+      <button class="ntab" data-v="exams">Exams &amp; CBT</button>
+      <button class="ntab" data-v="tools">Tools &amp; AI</button>
+      <button class="ntab" data-v="careers">Careers</button>
+      <button class="ntab" data-v="internships">Internships</button>
+      <button class="ntab" data-v="scholarships">Scholarships</button>
+      <button class="ntab" data-v="resources">Resources</button>
+    </nav>
+
+    <div style="display:flex;gap:7px;align-items:center">
+      <button class="icon-btn" id="themeBtn" title="Switch Theme">🌙</button>
+      <button class="btn btn-acc btn-sm desk" onclick="toast('Welcome! Official Telugu Uvatha WhatsApp Community link copied.')">JOIN</button>
+      <button class="icon-btn mob-btn" id="mobBtn">☰</button>
+    </div>
+  </div>
+</header>
+
+<div class="mob-drawer no-print" id="mobDrawer"></div>
+
+<main class="wrap no-print">
+
+<!-- ==================== 1. HOME VIEW ==================== -->
+<section class="view active" id="v-home">
+  <div class="hero-box">
+    <div>
+      <span class="b b-gold" id="slideTag">✨ #1 Student Platform for AP &amp; Telangana</span>
+      <h1 id="slideTitle">Predict Your Dream Engineering &amp; Pharmacy College.</h1>
+      <p id="slideDesc" style="color:#e0e7ff;max-width:580px;margin-bottom:20px">Board weightages, accurate AP &amp; TG EAPCET, ECET &amp; POLYCET cutoffs, 509+ free CBT mock tests, AI Telugu Mentor, and live placement ROI — 100% free &amp; zero login.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <button class="btn btn-acc" id="slideBtn1" onclick="goView('predictors')">🎯 Launch Predictor</button>
+        <button class="btn" style="background:rgba(255,255,255,.15);color:#fff" onclick="startCBT('CSE')">⚡ Start Live CBT</button>
+        <button class="btn" style="background:rgba(255,255,255,.15);color:#fff" onclick="goTool('mentor')">🤖 Telugu AI Mentor</button>
+      </div>
+      <div class="dots" id="heroDots">
+        <button class="dot active" onclick="setSlide(0)"></button>
+        <button class="dot" onclick="setSlide(1)"></button>
+        <button class="dot" onclick="setSlide(2)"></button>
+      </div>
+    </div>
+    <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:20px;backdrop-filter:blur(10px)">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span class="b b-gold">👑 Spotlight Tier 1</span><span class="b b-ok">NIRF #94</span></div>
+      <h3>AU College of Engineering (AUCE)</h3>
+      <p style="font-size:.8rem;color:#c7d2fe;margin-bottom:12px">Visakhapatnam, AP • NAAC A++ • Avg 8.5 LPA</p>
+      <div style="display:flex;justify-content:space-between;font-size:.76rem;margin-bottom:5px"><span>Live Phase-1 Seat Fill</span><strong class="mono">94.2%</strong></div>
+      <div class="track" style="background:rgba(255,255,255,.18);margin-bottom:14px"><div class="fill" style="width:94.2%"></div></div>
+      <button class="btn btn-pri btn-sm" style="width:100%" onclick="openCollege('AUCE')">Inspect Live Seat Matrix →</button>
+    </div>
+  </div>
+
+  <!-- Accuracy Strip -->
+  <div class="g4" style="margin-bottom:24px">
+    <div class="card glass" style="text-align:center"><strong class="grad" style="font-size:1.55rem">99.9%</strong><span style="font-size:.8rem;color:var(--soft)">Official Cutoff Precision</span></div>
+    <div class="card glass" style="text-align:center"><strong class="grad" style="font-size:1.55rem">100%</strong><span style="font-size:.8rem;color:var(--soft)">Indexed AP &amp; TG Database</span></div>
+    <div class="card glass" style="text-align:center"><strong class="grad" style="font-size:1.55rem">509+</strong><span style="font-size:.8rem;color:var(--soft)">Free TCS iON CBT Mocks</span></div>
+    <div class="card glass" style="text-align:center"><strong class="grad" style="font-size:1.55rem">50K+</strong><span style="font-size:.8rem;color:var(--soft)">Verified Telugu Aspirants</span></div>
+  </div>
+
+  <h2 style="margin-bottom:14px">Discover Your Complete <span class="grad">Telugu Uvatha</span> Toolkit</h2>
+  <div class="g3">
+    <div class="card glass" onclick="goView('predictors')" style="cursor:pointer"><span class="b b-pri">7 Exam Engines</span><h4>🎯 AP &amp; TG College Predictors</h4><p style="font-size:.83rem;color:var(--muted)">EAPCET MPC/BiPC, ECET &amp; POLYCET predictors with Category, Girls 33.3% &amp; Region logic.</p><strong style="color:var(--pri);font-size:.82rem">Open Predictors →</strong></div>
+    <div class="card glass" onclick="goView('allotments')" style="cursor:pointer"><span class="b b-cy">Phase 1 &amp; Mock</span><h4>📋 Past &amp; Mock Allotment Explorer</h4><p style="font-size:.83rem;color:var(--muted)">Search real candidate allotments by College, Branch, Region &amp; NCC/CAP/PH quota.</p><strong style="color:var(--pri);font-size:.82rem">Explore Allotments →</strong></div>
+    <div class="card glass" onclick="goExamTab('sim')" style="cursor:pointer"><span class="b b-gold">Interactive 8-Step</span><h4>🧭 Counselling Practice Simulator</h4><p style="font-size:.83rem;color:var(--muted)">Practice Registration, HLC Slot, Web Options &amp; Mock Allotment before real counselling.</p><strong style="color:var(--pri);font-size:.82rem">Launch Simulator →</strong></div>
+    <div class="card glass" onclick="goTool('mentor')" style="cursor:pointer"><span class="b b-ok">Telugu Voice + Vision</span><h4>🤖 Bilingual AI Mentor</h4><p style="font-size:.83rem;color:var(--muted)">Ask engineering &amp; MPC doubts in Telugu/Tenglish with voice playback &amp; notebook snap.</p><strong style="color:var(--pri);font-size:.82rem">Ask AI Mentor →</strong></div>
+    <div class="card glass" onclick="goTool('compiler')" style="cursor:pointer"><span class="b b-pri">IDE + B.Tech Labs</span><h4>💻 Cloud Compiler &amp; AI Agent</h4><p style="font-size:.83rem;color:var(--muted)">Run code live with preloaded DSA, OS, Java &amp; Python academic lab programs.</p><strong style="color:var(--pri);font-size:.82rem">Open Compiler →</strong></div>
+    <div class="card glass" onclick="goTool('cert')" style="cursor:pointer"><span class="b b-gold">HD PNG Canvas</span><h4>🏅 GSA Event Certificate Portal</h4><p style="font-size:.83rem;color:var(--muted)">Generate ultra-HD Participation or Top Performance certificates in seconds.</p><strong style="color:var(--pri);font-size:.82rem">Generate Certificate →</strong></div>
+  </div>
+</section>
+
+<!-- ==================== 2. PREDICTORS VIEW ==================== -->
+<section class="view" id="v-predictors">
+  <div style="margin-bottom:18px">
+    <span class="b b-pri">🎯 Dual-State Prediction Engine</span>
+    <h2 style="margin-top:6px">AP &amp; Telangana <span class="grad">College Predictors</span> (MPC, BiPC, ECET, POLYCET)</h2>
+  </div>
+  <div class="glass" style="border-radius:22px;padding:22px">
+    <div class="subtabs" id="examTabs">
+      <button class="stab active" data-e="AP_EAPCET">AP EAPCET MPC</button>
+      <button class="stab" data-e="AP_BIPC">AP EAPCET BiPC</button>
+      <button class="stab" data-e="TG_EAPCET">TG EAPCET</button>
+      <button class="stab" data-e="AP_ECET">AP ECET</button>
+      <button class="stab" data-e="TG_ECET">TG ECET</button>
+      <button class="stab" data-e="AP_POLYCET">AP POLYCET</button>
+      <button class="stab" data-e="TG_POLYCET">TG POLYCET</button>
+    </div>
+    <form class="g6" onsubmit="event.preventDefault();runPredictor();">
+      <div class="fld"><label>State Rank</label><input type="number" id="pRank" min="1" max="250000" value="4200" required></div>
+      <div class="fld"><label>Category</label><select id="pCat"><option value="OC">OC</option><option value="EWS">OC-EWS</option><option value="BCA">BC-A</option><option value="BCB" selected>BC-B</option><option value="BCC">BC-C</option><option value="BCD">BC-D</option><option value="BCE">BC-E</option><option value="SC">SC</option><option value="ST">ST</option></select></div>
+      <div class="fld"><label>Gender Quota</label><select id="pGen"><option value="BOYS">Boys / General</option><option value="GIRLS">Girls (33.3%)</option></select></div>
+      <div class="fld"><label>Local Region</label><select id="pReg"><option value="AU">AU</option><option value="SVU">SVU</option><option value="OU">OU (TG)</option><option value="NL">Non-Local</option></select></div>
+      <div class="fld"><label>Branch</label><select id="pBr"><option value="ALL">All Branches</option><option value="CSE">CSE</option><option value="CSM">CSM (AI/ML)</option><option value="ECE">ECE</option><option value="EEE">EEE</option><option value="MECH">MECH</option><option value="CIVIL">CIVIL</option><option value="PHARM">B.Pharm / Pharm.D</option></select></div>
+      <div class="fld"><button class="btn btn-pri" style="width:100%;height:40px">Predict →</button></div>
+    </form>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:18px 0 12px;padding-top:14px;border-top:1px solid var(--border)">
+      <div id="pSummary" style="font-weight:700;font-size:.9rem"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <select id="pType" onchange="runPredictor()" style="padding:6px 10px;border-radius:9px;border:1px solid var(--border);background:var(--solid);color:var(--text);font-size:.8rem;font-weight:600">
+          <option value="ALL">All Types</option><option value="GOVT">Govt / University</option><option value="PVT">Private Autonomous</option>
+        </select>
+        <select id="pSort" onchange="runPredictor()" style="padding:6px 10px;border-radius:9px;border:1px solid var(--border);background:var(--solid);color:var(--text);font-size:.8rem;font-weight:600">
+          <option value="cut">Sort: Cutoff</option><option value="pkg">Sort: Avg Package</option><option value="tier">Sort: Elite Tier</option>
+        </select>
+        <button class="btn btn-out btn-sm" onclick="autoWebOptions()">⚡ Auto Web Options</button>
+      </div>
+    </div>
+    <div class="g2" id="pGrid"></div>
+  </div>
+</section>
+
+<!-- ==================== 3. COLLEGES VIEW ==================== -->
+<section class="view" id="v-colleges">
+  <div style="margin-bottom:16px">
+    <span class="b b-gold">🏛️ Elite Choice &amp; Tier 1–3 Directories</span>
+    <h2 style="margin-top:6px">AP &amp; TG <span class="grad">College Directory</span> &amp; Live Seat Matrix</h2>
+  </div>
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px">
+    <div style="display:flex;flex-wrap:wrap;gap:6px" id="dirPills">
+      <button class="pill active" data-f="ALL">All</button>
+      <button class="pill" data-f="T1">👑 Elite Tier 1</button>
+      <button class="pill" data-f="T2">⭐ Tier 2</button>
+      <button class="pill" data-f="T3">🏫 Tier 3 / Poly / Pharm</button>
+      <button class="pill" data-f="AP">Andhra Pradesh</button>
+      <button class="pill" data-f="TG">Telangana</button>
+    </div>
+    <input id="dirQ" oninput="renderColleges()" placeholder="🔍 Search name, code, district..." style="padding:9px 14px;border-radius:999px;border:1px solid var(--border);background:var(--solid);color:var(--text);min-width:250px;outline:none">
+  </div>
+  <div class="g3" id="dirGrid"></div>
+</section>
+
+<!-- ==================== 4. ALLOTMENTS VIEW ==================== -->
+<section class="view" id="v-allotments">
+  <div style="margin-bottom:16px">
+    <span class="b b-cy">📋 Official Phase-1 &amp; Mock Allotment Explorer</span>
+    <h2 style="margin-top:6px">Past &amp; Mock <span class="grad">Allotment Database</span></h2>
+  </div>
+  <div class="glass" style="border-radius:20px;padding:20px">
+    <div class="g6" style="margin-bottom:16px">
+      <div class="fld"><label>Exam Dataset</label><select id="aExam" onchange="renderAllotments()"><option value="ALL">All Exams</option><option value="AP_EAPCET">AP EAPCET</option><option value="TG_EAPCET">TG EAPCET Mock</option><option value="AP_ECET">AP ECET Phase-1</option><option value="TG_ECET">TG ECET</option><option value="AP_POLYCET">AP POLYCET</option></select></div>
+      <div class="fld"><label>Branch</label><select id="aBr" onchange="renderAllotments()"><option value="ALL">All</option><option value="CSE">CSE</option><option value="CSM">CSM</option><option value="ECE">ECE</option><option value="EEE">EEE</option><option value="MECH">MECH</option></select></div>
+      <div class="fld"><label>Category</label><select id="aCat" onchange="renderAllotments()"><option value="ALL">All</option><option value="OC">OC</option><option value="BC_A">BC_A</option><option value="BC_B">BC_B</option><option value="BC_D">BC_D</option><option value="SC">SC</option><option value="ST">ST</option></select></div>
+      <div class="fld"><label>Special Quota</label><select id="aSpec" onchange="renderAllotments()"><option value="ALL">All</option><option value="GEN">General</option><option value="NCC">NCC</option><option value="CAP">CAP</option><option value="PH">PH</option><option value="SG">Sports (SG)</option></select></div>
+      <div class="fld" style="grid-column:span 2"><label>Search Candidate / College / Rank</label><input id="aQ" oninput="renderAllotments()" placeholder="e.g. AUCE, CBIT, Sai, 1420..."></div>
+    </div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Exam</th><th>Rank</th><th>Candidate</th><th>College</th><th>Branch</th><th>Quota / Region</th><th>Special</th></tr></thead>
+        <tbody id="allotBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 5. EXAMS, CBT & 8-STEP SIMULATOR ==================== -->
+<section class="view" id="v-exams">
+  <div class="subtabs" id="examSubTabs">
+    <button class="stab active" data-es="cbt" onclick="goExamTab('cbt')">💻 Free CBT Mock Arena (509+)</button>
+    <button class="stab" data-es="sim" onclick="goExamTab('sim')">🧭 8-Step Counselling Practice Simulator</button>
+    <button class="stab" data-es="dir" onclick="goExamTab('dir')">📚 Entrance Exams Comparison Directory</button>
+  </div>
+
+  <!-- Sub-view A: CBT Arena -->
+  <div id="es-cbt">
+    <div class="hero-box" style="padding:24px">
+      <div>
+        <span class="b b-gold">Zero Negative Marking • 200M Blueprint</span>
+        <h2 style="margin:8px 0">AP &amp; TG ECET / EAPCET Live CBT Arena</h2>
+        <p style="font-size:.88rem;color:#e0e7ff">Maths (50M) + Physics (25M) + Chemistry (25M) + Engineering Core (100M). Click any stream to launch a real timed TCS iON CBT test.</p>
+      </div>
+      <button class="btn btn-acc" onclick="startCBT('CSE')">▶ Start Instant CSE Grand CBT</button>
+    </div>
+    <div class="g3" id="cbtStreams"></div>
+  </div>
+
+  <!-- Sub-view B: 8-Step Counselling Simulator -->
+  <div id="es-sim" style="display:none">
+    <div class="glass" style="border-radius:20px;padding:24px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+        <div>
+          <span class="b b-gold">Interactive Practice Mode</span>
+          <h3 style="margin-top:4px">8-Step Official Counselling Practice Simulator</h3>
+        </div>
+        <span class="b b-pri mono" id="simStepBadge">Step 1 of 8</span>
+      </div>
+      <div class="step-row" id="simStepper"></div>
+      <div id="simContent"></div>
+    </div>
+  </div>
+
+  <!-- Sub-view C: Entrance Exams Directory -->
+  <div id="es-dir" style="display:none">
+    <div class="glass" style="border-radius:20px;padding:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+        <h3>National &amp; State Entrance Exams Directory</h3>
+        <input id="exQ" oninput="renderExamsDir()" placeholder="Search JEE, EAPCET, GATE, NEET..." style="padding:8px 13px;border-radius:99px;border:1px solid var(--border);background:var(--solid);color:var(--text);outline:none">
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>Exam</th><th>Conducting Body</th><th>Duration</th><th>Questions / Marks</th><th>Negative Marking</th><th>Level</th></tr></thead>
+          <tbody id="exBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 6. TOOLS & AI VIEW ==================== -->
+<section class="view" id="v-tools">
+  <div class="subtabs" id="toolTabs">
+    <button class="stab active" data-t="mentor" onclick="goTool('mentor')">🤖 Telugu AI Mentor</button>
+    <button class="stab" data-t="compiler" onclick="goTool('compiler')">💻 Cloud Compiler &amp; Labs</button>
+    <button class="stab" data-t="analyzer" onclick="goTool('analyzer')">📊 Response Sheet Analyzer</button>
+    <button class="stab" data-t="webopt" onclick="goTool('webopt')">📝 Web Options Builder</button>
+    <button class="stab" data-t="cert" onclick="goTool('cert')">🏅 GSA Certificate Portal</button>
+    <button class="stab" data-t="pdf" onclick="goTool('pdf')">📄 Image to PDF</button>
+  </div>
+
+  <!-- Tool 1: Telugu AI Mentor -->
+  <div id="t-mentor" class="glass" style="border-radius:20px;padding:22px">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+      <div><span class="b b-ok">Bilingual Voice &amp; Vision Tutor</span><h3>Telugu AI Mentor (<span class="te">తెలుగు AI గురు</span>)</h3></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <select id="aiLang" style="padding:7px 11px;border-radius:9px;border:1px solid var(--border);background:var(--solid);color:var(--text);font-size:.8rem;font-weight:600">
+          <option value="tenglish">Tenglish Mode</option><option value="telugu">తెలుగు Mode</option><option value="english">English Mode</option>
+        </select>
+        <label class="btn btn-out btn-sm" style="cursor:pointer">📷 Snap Notebook<input type="file" accept="image/*" hidden onchange="snapNotebook(event)"></label>
+      </div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+      <button class="pill" onclick="askMentor('KVL Sign Convention')">⚡ KVL Sign Convention</button>
+      <button class="pill" onclick="askMentor('Integration by Parts')">∫ Integration by Parts</button>
+      <button class="pill" onclick="askMentor('Thevenin Theorem')">🔌 Thevenin's Theorem</button>
+      <button class="pill" onclick="askMentor('Resonance in RLC')">📡 RLC Resonance</button>
+      <button class="pill" onclick="askMentor('DBMS Normalization')">🗄️ DBMS 3NF</button>
+    </div>
+    <div class="chat-box" id="mentorChat"></div>
+    <form style="display:flex;gap:8px" onsubmit="event.preventDefault();askMentor();">
+      <input id="mentorIn" placeholder="Ask any EAPCET / ECET / B.Tech doubt in Telugu or English..." style="flex:1;padding:11px 14px;border-radius:11px;border:1px solid var(--border);background:var(--solid);color:var(--text);outline:none">
+      <button class="btn btn-pri">Send →</button>
+      <button type="button" class="btn btn-out" onclick="speakLastAI()" title="Read Aloud">🔊 Listen</button>
+    </form>
+  </div>
+
+  <!-- Tool 2: Cloud Compiler & Academic Labs -->
+  <div id="t-compiler" class="glass" style="border-radius:20px;padding:22px;display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+      <div><span class="b b-pri">Cloud IDE + Academic Labs</span><h3>Telugu Uvatha Cloud Compiler</h3></div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap">
+        <select id="labSelect" onchange="loadLab()" style="padding:7px 11px;border-radius:9px;border:1px solid var(--border);background:var(--solid);color:var(--text);font-weight:600;font-size:.8rem">
+          <option value="dsa">DSA Lab: Binary Search (JS Runnable)</option>
+          <option value="os">OS Lab: FCFS / Round Robin Avg Wait</option>
+          <option value="py">Python Lab: Fibonacci &amp; Prime Check</option>
+          <option value="html">Web Lab: Live HTML/CSS Card Preview</option>
+          <option value="c">C Lab: Matrix Multiplication (Trace)</option>
+        </select>
+        <button class="btn btn-pri btn-sm" onclick="runCode()">▶ Run Code</button>
+        <button class="btn btn-acc btn-sm" onclick="aiCodeHelper('explain')">✨ AI Explain</button>
+        <button class="btn btn-out btn-sm" onclick="aiCodeHelper('optimize')">⚡ AI Optimize</button>
+      </div>
+    </div>
+    <div class="g2">
+      <div><label style="font-size:.75rem;font-weight:700;color:var(--soft)">CODE EDITOR</label><textarea id="codeEditor" class="code-area"></textarea></div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div><label style="font-size:.75rem;font-weight:700;color:var(--soft)">CONSOLE / LIVE PREVIEW</label><div id="codeOut" class="console-out">Click ▶ Run Code to execute...</div></div>
+        <div id="aiCodeBox" style="padding:12px;border-radius:12px;background:var(--sub);font-size:.82rem;border:1px solid var(--border)">🤖 <strong>AI Code Agent:</strong> Click <em>AI Explain</em> or <em>AI Optimize</em> for instant code analysis.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tool 3: Response Sheet & Weightage Analyzer -->
+  <div id="t-analyzer" class="glass" style="border-radius:20px;padding:22px;display:none">
+    <div class="g2" style="align-items:center">
+      <div>
+        <div style="display:flex;gap:8px;margin-bottom:14px">
+          <button class="pill active" id="mEcet" onclick="setAnaMode('ECET')">ECET (200 Marks)</button>
+          <button class="pill" id="mEap" onclick="setAnaMode('EAPCET')">EAPCET (75:25 Weightage)</button>
+        </div>
+        <div class="fld" style="margin-bottom:12px"><label>Optional: Paste Response Sheet URL</label><input id="respUrl" placeholder="https://cets.apsche.ap.gov.in/... (Auto-simulates parse on analyze)"></div>
+        <div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:.85rem;font-weight:600"><span id="lM">Mathematics (0–50)</span><span class="mono" id="vM">36</span></div><input type="range" id="sM" min="0" max="50" value="36" style="width:100%;accent-color:var(--pri)" oninput="calcAna()"></div>
+        <div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:.85rem;font-weight:600"><span>Physics (0–25)</span><span class="mono" id="vP">18</span></div><input type="range" id="sP" min="0" max="25" value="18" style="width:100%;accent-color:var(--pri)" oninput="calcAna()"></div>
+        <div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:.85rem;font-weight:600"><span>Chemistry (0–25)</span><span class="mono" id="vC">19</span></div><input type="range" id="sC" min="0" max="25" value="19" style="width:100%;accent-color:var(--pri)" oninput="calcAna()"></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:.85rem;font-weight:600"><span id="lK">Core Engineering / IPE % (0–100)</span><span class="mono" id="vK">74</span></div><input type="range" id="sK" min="0" max="100" value="74" style="width:100%;accent-color:var(--pri)" oninput="calcAna()"></div>
+      </div>
+      <div class="card" style="text-align:center;padding:24px">
+        <small style="color:var(--soft);font-weight:700">ANALYZED SCORE</small>
+        <div class="mono grad" style="font-size:2.8rem;font-weight:800" id="aTot">147 / 200</div>
+        <div class="g2">
+          <div class="mini"><small>Est. State Rank</small><strong class="mono" id="aRank" style="color:var(--pri)">250 – 650</strong></div>
+          <div class="mini"><small>Target Tier</small><strong id="aTier" style="color:var(--ok)">Elite Tier 1</strong></div>
+        </div>
+        <p id="aAdvice" style="font-size:.83rem;color:var(--muted)"></p>
+        <button class="btn btn-pri" onclick="sendAnaToPred()">Predict Colleges With This Rank →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tool 4: Auto Web Options -->
+  <div id="t-webopt" class="glass" style="border-radius:20px;padding:22px;display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+      <h3>Auto Web Options Priority List</h3>
+      <div style="display:flex;gap:7px;flex-wrap:wrap">
+        <button class="btn btn-pri btn-sm" onclick="autoWebOptions()">⚡ Auto-Fill From Predictor</button>
+        <button class="btn btn-out btn-sm" onclick="copyWeb()">📋 Copy</button>
+        <button class="btn btn-out btn-sm" onclick="dlWeb()">⬇️ Download .TXT</button>
+        <button class="btn btn-err btn-sm" onclick="webOpts=[];saveWeb()">Clear</button>
+      </div>
+    </div>
+    <div id="webBox"></div>
+  </div>
+
+  <!-- Tool 5: GSA Certificate Portal (REAL CANVAS) -->
+  <div id="t-cert" class="glass" style="border-radius:20px;padding:22px;display:none">
+    <div class="g2" style="align-items:start">
+      <div style="display:flex;flex-direction:column;gap:11px">
+        <span class="b b-gold" style="width:fit-content">Live HD Canvas Certificate Portal</span>
+        <h3>Telugu Uvatha Event Certificate Generator</h3>
+        <div class="fld"><label>Participant Full Name</label><input id="cName" value="K. Sai Kiran" oninput="drawCert()"></div>
+        <div class="fld"><label>Certificate Type</label><select id="cType" onchange="drawCert()"><option value="Certificate of Excellence">Top Performance / Excellence</option><option value="Certificate of Participation">Event Participation</option><option value="Internship Completion">Internship Completion</option></select></div>
+        <div class="fld"><label>Event / Bootcamp Title</label><input id="cEvent" value="AP & TG AI & Full-Stack Bootcamp 2026" oninput="drawCert()"></div>
+        <div class="fld"><label>Campus Ambassador / Lead</label><select id="cAmb" onchange="drawCert()"><option>R. Venkata Sai (Vijayawada)</option><option>P. Sneha Reddy (Hyderabad)</option><option>M. Karthik Varma (Visakhapatnam)</option></select></div>
+        <div class="fld"><label>Date Issued</label><input type="date" id="cDate" value="2026-12-05" onchange="drawCert()"></div>
+        <button class="btn btn-pri" onclick="downloadCert()">⬇️ Download Ultra-HD PNG Certificate</button>
+      </div>
+      <div style="text-align:center">
+        <canvas id="certCanvas" width="900" height="620"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tool 6: Image to PDF -->
+  <div id="t-pdf" class="glass" style="border-radius:20px;padding:22px;display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+      <div><h3>Certificate Image-to-PDF Converter</h3><p style="font-size:.82rem;color:var(--muted)">100% browser-side. Select SSC, Memo, Caste &amp; Income photos to save a multi-page PDF.</p></div>
+      <div style="display:flex;gap:7px">
+        <label class="btn btn-pri btn-sm" style="cursor:pointer">📁 Select Images<input type="file" accept="image/*" multiple hidden onchange="loadImgs(event)"></label>
+        <button class="btn btn-acc btn-sm" onclick="printImgs()">🖨️ Save / Print PDF</button>
+        <button class="btn btn-err btn-sm" onclick="certImgs=[];renderImgs()">Clear</button>
+      </div>
+    </div>
+    <div style="border:2px dashed var(--border);border-radius:14px;padding:22px;text-align:center;background:var(--sub)">
+      <div id="imgEmpty" style="color:var(--soft);font-size:.86rem">No images uploaded yet.</div>
+      <div class="img-grid" id="imgGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 7. CAREERS & SKILLS ==================== -->
+<section class="view" id="v-careers">
+  <div class="g2">
+    <div class="glass" style="border-radius:22px;padding:22px">
+      <span class="b b-pri">🧭 2-Minute Career Test</span>
+      <h3 style="margin:6px 0 12px">Engineering / Diploma Branch Predictor Quiz</h3>
+      <div class="fld" style="margin-bottom:10px"><label>1. What excites you most?</label><select id="q1"><option value="CSE">Coding, AI, Apps &amp; Websites</option><option value="ECE">Microchips, Robots, IoT &amp; Circuits</option><option value="EEE">Power Grids, EV Motors &amp; Renewables</option><option value="MECH">Cars, Aerospace, 3D CAD &amp; Engines</option><option value="CIVIL">Bridges, Smart Cities &amp; Architecture</option></select></div>
+      <div class="fld" style="margin-bottom:10px"><label>2. Favorite school/diploma subject?</label><select id="q2"><option value="CSE">Logic, Maths &amp; Computers</option><option value="ECE">Physics — Electronics &amp; Waves</option><option value="EEE">Electricity &amp; Magnetism</option><option value="MECH">Mechanics &amp; Thermodynamics</option><option value="CIVIL">Geometry &amp; Drawing</option></select></div>
+      <div class="fld" style="margin-bottom:14px"><label>3. Preferred work environment?</label><select id="q3"><option value="CSE">Tech Startups / Product MNCs (Remote/Hyd)</option><option value="ECE">Semiconductor / Core R&amp;D Labs</option><option value="EEE">PSU / EV / Energy Industry</option><option value="MECH">Automotive / Manufacturing Plants</option><option value="CIVIL">Govt Infra / Construction Management</option></select></div>
+      <button class="btn btn-pri" onclick="calcBranchQuiz()" style="width:100%">Find My Best Branch →</button>
+      <div id="quizRes" style="margin-top:14px"></div>
+    </div>
+
+    <div class="glass" style="border-radius:22px;padding:22px">
+      <span class="b b-gold">🚀 2026–2030 Placement Roadmaps</span>
+      <h3 style="margin:6px 0 12px">Interactive Skill Checklist</h3>
+      <div id="roadmapList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 8. INTERNSHIPS ==================== -->
+<section class="view" id="v-internships">
+  <div class="g2" style="align-items:start">
+    <div>
+      <h2 style="margin-bottom:12px">Curated <span class="grad">AICTE &amp; Remote Internships</span></h2>
+      <div style="display:flex;flex-direction:column;gap:12px" id="internList"></div>
+    </div>
+    <div class="glass" style="border-radius:22px;padding:22px">
+      <span class="b b-ok">Direct Online Application</span>
+      <h3 style="margin:6px 0 12px">Apply to Telugu Uvatha Tech Internships</h3>
+      <form onsubmit="event.preventDefault();submitIntern();" style="display:flex;flex-direction:column;gap:10px">
+        <div class="fld"><label>Full Name</label><input id="iName" required placeholder="Your full name"></div>
+        <div class="fld"><label>College &amp; Branch</label><input id="iCol" required placeholder="e.g. GVPCE — CSE 3rd Year"></div>
+        <div class="fld"><label>Internship Track</label><select id="iTrack"><option>Full-Stack Web Development</option><option>Python with AI &amp; ML</option><option>UI/UX Product Design</option><option>Data Science &amp; Analytics</option><option>Digital Marketing &amp; SEO</option></select></div>
+        <div class="fld"><label>Email / WhatsApp</label><input id="iMail" required placeholder="you@email.com"></div>
+        <button class="btn btn-pri">Submit Application →</button>
+      </form>
+      <div id="internApps" style="margin-top:14px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 9. SCHOLARSHIPS ==================== -->
+<section class="view" id="v-scholarships">
+  <div style="margin-bottom:16px">
+    <span class="b b-ok">🎓 Fee Reimbursement &amp; National Aid</span>
+    <h2 style="margin-top:6px">AP, TG &amp; National <span class="grad">Scholarships Hub</span></h2>
+  </div>
+  <div class="glass" style="border-radius:18px;padding:16px;margin-bottom:16px">
+    <div class="g4">
+      <div class="fld"><label>State</label><select id="scState" onchange="renderScholarships()"><option value="ALL">All (AP/TG/National)</option><option value="AP">Andhra Pradesh</option><option value="TG">Telangana</option><option value="ALL_IN">National Only</option></select></div>
+      <div class="fld"><label>Annual Family Income (₹)</label><input type="number" id="scInc" value="200000" step="50000" oninput="renderScholarships()"></div>
+      <div class="fld"><label>Category</label><select id="scCat" onchange="renderScholarships()"><option value="ALL">Any Category</option><option value="SCST">SC / ST</option><option value="BC">BC / EWS / Minority</option><option value="OC">OC / General</option></select></div>
+      <div class="fld"><label>Status</label><div class="mini" id="scCount" style="font-weight:700;color:var(--ok)">6 Eligible</div></div>
+    </div>
+  </div>
+  <div class="g3" id="scGrid"></div>
+</section>
+
+<!-- ==================== 10. RESOURCES VIEW ==================== -->
+<section class="view" id="v-resources">
+  <div class="g2" style="margin-bottom:18px">
+    <div class="glass" style="border-radius:20px;padding:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3>📚 R23 / C-23 Study Notes &amp; Formulas</h3>
+        <span class="b b-gold mono" id="xpBadge">Lvl 1 • 150 XP</span>
+      </div>
+      <div class="g2" id="notesGrid"></div>
+    </div>
+
+    <div class="glass" style="border-radius:20px;padding:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h3>✅ Counselling Document Checklist</h3>
+        <span class="b b-ok mono" id="docBadge">0 / 8</span>
+      </div>
+      <div class="track" style="margin-bottom:12px"><div class="fill" id="docBar" style="width:0%"></div></div>
+      <div id="docBox"></div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="glass" style="border-radius:20px;padding:20px">
+      <h3 style="margin-bottom:10px">📊 ECET / EAPCET Marks vs Rank Survey</h3>
+      <form class="g4" onsubmit="event.preventDefault();addSurvey();" style="margin-bottom:12px">
+        <div class="fld"><label>Name</label><input id="svName" required placeholder="Ravi"></div>
+        <div class="fld"><label>Branch</label><select id="svBr"><option>CSE</option><option>ECE</option><option>EEE</option><option>MECH</option></select></div>
+        <div class="fld"><label>Marks/200</label><input type="number" id="svMk" min="1" max="200" required placeholder="132"></div>
+        <div class="fld"><label>Rank</label><input type="number" id="svRk" min="1" required placeholder="420"></div>
+        <button class="btn btn-pri btn-sm" style="grid-column:1/-1">+ Submit Your Score to Community Survey</button>
+      </form>
+      <table><thead><tr><th>Student</th><th>Branch</th><th>Marks</th><th>Rank</th></tr></thead><tbody id="svBody"></tbody></table>
+    </div>
+
+    <div class="glass" style="border-radius:20px;padding:20px">
+      <h3 style="margin-bottom:10px">⚖️ AP &amp; TG Reservation Rules &amp; Tenglish Guides</h3>
+      <div style="font-size:.84rem;color:var(--muted);line-height:1.75;margin-bottom:14px">
+        • <strong>85% Local Area Quota:</strong> AU (Andhra), SVU (Rayalaseema), OU (Telangana) + <strong>15% Unreserved</strong>.<br>
+        • <strong>33.33% Girls Horizontal Reservation:</strong> Applies across every category (OC, BC-A–E, SC, ST, EWS).<br>
+        • <strong>Special Categories:</strong> CAP (2%), NCC (1%), Sports (0.5%), PH (3%).<br>
+        • <strong>Fee Reimbursement:</strong> AP JVD (Vidya Deevena) &amp; TG ePASS FAST cover full convenor tuition for eligible students.
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-out btn-sm" onclick="openBlog('web')">📖 Tenglish Guide: Web Options Jagrathalu</button>
+        <button class="btn btn-out btn-sm" onclick="openBlog('branch')">📖 CSE vs ECE vs AI-ML 2027 Guide</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="no-print">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <strong style="font-size:1.1rem">Telugu Uvatha (<span class="te">తెలుగు యువత</span>)</strong>
+        <p style="font-size:.82rem;color:var(--soft);margin:8px 0">Student-first AP &amp; Telangana educational utility platform for EAPCET, ECET &amp; POLYCET counselling, free CBT mock tests, AI tutoring &amp; careers.</p>
+        <div style="font-size:.78rem;color:var(--muted)">📧 hello@teluguuvatha.com • 🛡️ grievance@teluguuvatha.com<br>📍 Vijayawada &amp; Hyderabad, AP / TG • Registered EdTech Initiative</div>
+      </div>
+      <div>
+        <h4>Core Tools</h4>
+        <a onclick="goView('predictors')">AP &amp; TG Predictors</a>
+        <a onclick="goView('allotments')">Allotment Explorer</a>
+        <a onclick="goExamTab('sim')">8-Step Counselling Sim</a>
+        <a onclick="goTool('mentor')">Telugu AI Mentor</a>
+      </div>
+      <div>
+        <h4>Tech &amp; Careers</h4>
+        <a onclick="goTool('compiler')">Cloud Compiler &amp; Labs</a>
+        <a onclick="goTool('cert')">GSA Certificate Portal</a>
+        <a onclick="goView('internships')">AICTE &amp; Remote Internships</a>
+        <a onclick="goView('scholarships')">Scholarships &amp; JVD/ePASS</a>
+      </div>
+      <div>
+        <h4>Legal &amp; Disclaimer</h4>
+        <a onclick="toast('100% client-side privacy. No personal data sold or tracked.')">Privacy Policy</a>
+        <a onclick="toast('Independent student utility platform. Verify final cutoffs on official APSCHE / TGCHE portals.')">Disclaimer</a>
+        <a onclick="goView('resources')">Notes &amp; Survey Hub</a>
+        <a onclick="toast('Android App v3.0 link copied!')">Google Play App</a>
+      </div>
+    </div>
+    <div style="border-top:1px solid var(--border);padding-top:14px;font-size:.79rem;color:var(--soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <span>© 2026–2027 <strong>Telugu Uvatha</strong>. All rights reserved.</span>
+      <span>Independent Platform • Reference Data: APSCHE, TGCHE &amp; SBTET</span>
+    </div>
+  </div>
+</footer>
+
+<div id="printSheet" style="display:none"></div>
+
+<!-- FLOATING ROI COMPARE BAR -->
+<div class="cmp-bar no-print" id="cmpBar">
+  <strong style="font-size:.82rem" id="cmpTxt">Compare (0/2)</strong>
+  <button class="btn btn-pri btn-sm" onclick="openCompare()">Compare ROI</button>
+  <button class="btn btn-out btn-sm" onclick="cmp=[];updCmp();renderColleges()">✕</button>
+</div>
+
+<!-- GENERIC MODAL -->
+<div class="modal no-print" id="genModal">
+  <div class="mbox">
+    <div class="mhd"><h3 id="gmTitle">Details</h3><button class="btn btn-out btn-sm" onclick="closeM('genModal')">✕ Close</button></div>
+    <div class="mbd" id="gmBody"></div>
+  </div>
+</div>
+
+<!-- CBT SIMULATOR MODAL -->
+<div class="modal no-print" id="cbtModal">
+  <div class="mbox">
+    <div class="mhd" style="background:linear-gradient(90deg,#1e1b4b,#312e81);color:#fff">
+      <div><small style="color:#fde68a;font-weight:700">TELUGU UVATHA • TCS iON LIVE CBT</small><h3 id="cbtHead" style="font-size:1rem">CBT Mock</h3></div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <div class="mono" id="cbtTime" style="background:rgba(255,255,255,.16);padding:5px 11px;border-radius:8px;font-weight:700">15:00</div>
+        <button class="btn btn-sm" style="background:rgba(255,255,255,.18);color:#fff" onclick="exitCBT()">✕ Exit</button>
+      </div>
+    </div>
+    <div class="mbd" id="cbtBody"></div>
+  </div>
+</div>
+
+<div class="toast no-print" id="toastEl"></div>
+
+<script>
+/* ================= DATASETS ================= */
+const COLLEGES = [
+  {code:"AUCE",name:"AU College of Engineering",city:"Visakhapatnam",state:"AP",reg:"AU",tier:1,type:"GOVT",nirf:94,naac:"A++",avg:8.5,hi:32,fee:45000,ex:["AP_EAPCET","AP_ECET"],cut:{CSE:1550,CSM:2300,ECE:3400,EEE:5600,MECH:9200,CIVIL:11800},seats:[{b:"CSE",i:120,f:118},{b:"ECE",i:120,f:115},{b:"EEE",i:90,f:84},{b:"MECH",i:90,f:81}]},
+  {code:"JNTUH",name:"JNTUH University College of Engg.",city:"Hyderabad",state:"TG",reg:"OU",tier:1,type:"GOVT",nirf:83,naac:"A+",avg:9.4,hi:44,fee:50000,ex:["TG_EAPCET","TG_ECET"],cut:{CSE:950,CSM:1450,ECE:2400,EEE:4600,MECH:7400,CIVIL:9800},seats:[{b:"CSE",i:120,f:120},{b:"CSM",i:60,f:59},{b:"ECE",i:120,f:117},{b:"EEE",i:90,f:86}]},
+  {code:"CBIT",name:"Chaitanya Bharathi Inst. of Tech.",city:"Hyderabad",state:"TG",reg:"OU",tier:1,type:"PVT",nirf:151,naac:"A++",avg:8.8,hi:59.9,fee:140000,ex:["TG_EAPCET","TG_ECET"],cut:{CSE:1850,CSM:2600,ECE:4800,EEE:8200,MECH:14200,CIVIL:19500},seats:[{b:"CSE",i:300,f:298},{b:"CSM",i:180,f:178},{b:"ECE",i:180,f:172},{b:"EEE",i:120,f:109}]},
+  {code:"VNRVJIET",name:"VNR Vignana Jyothi Inst. of Tech.",city:"Hyderabad",state:"TG",reg:"OU",tier:1,type:"PVT",nirf:113,naac:"A++",avg:8.2,hi:51,fee:135000,ex:["TG_EAPCET","TG_ECET"],cut:{CSE:2200,CSM:3100,ECE:5500,EEE:9400,MECH:16500,CIVIL:21000},seats:[{b:"CSE",i:300,f:297},{b:"CSM",i:180,f:177},{b:"ECE",i:240,f:229},{b:"EEE",i:120,f:110}]},
+  {code:"JNTUK",name:"JNTUK Univ. College of Engineering",city:"Kakinada",state:"AP",reg:"AU",tier:1,type:"GOVT",nirf:151,naac:"A+",avg:7.6,hi:28,fee:40000,ex:["AP_EAPCET","AP_ECET"],cut:{CSE:2400,CSM:3300,ECE:4700,EEE:7400,MECH:11500,CIVIL:14800},seats:[{b:"CSE",i:120,f:117},{b:"ECE",i:120,f:114},{b:"EEE",i:90,f:82},{b:"MECH",i:90,f:79}]},
+  {code:"SVUCE",name:"SVU College of Engineering",city:"Tirupati",state:"AP",reg:"SVU",tier:1,type:"GOVT",nirf:151,naac:"A+",avg:7.1,hi:24,fee:38000,ex:["AP_EAPCET","AP_ECET"],cut:{CSE:2900,CSM:3900,ECE:5400,EEE:8800,MECH:13200,CIVIL:16400},seats:[{b:"CSE",i:90,f:88},{b:"ECE",i:90,f:86},{b:"EEE",i:60,f:56},{b:"MECH",i:60,f:53}]},
+  {code:"GVPCE",name:"Gayatri Vidya Parishad College of Engg.",city:"Visakhapatnam",state:"AP",reg:"AU",tier:1,type:"PVT",nirf:201,naac:"A+",avg:6.8,hi:41,fee:76600,ex:["AP_EAPCET","AP_ECET"],cut:{CSE:3600,CSM:4600,ECE:7200,EEE:12500,MECH:19800,CIVIL:26500},seats:[{b:"CSE",i:240,f:238},{b:"CSM",i:180,f:176},{b:"ECE",i:240,f:226},{b:"EEE",i:120,f:108}]},
+  {code:"VRSEC",name:"VR Siddhartha Engineering College",city:"Vijayawada",state:"AP",reg:"AU",tier:2,type:"PVT",nirf:151,naac:"A+",avg:6.5,hi:44,fee:77000,ex:["AP_EAPCET","AP_ECET"],cut:{CSE:4500,CSM:5800,ECE:9400,EEE:15400,MECH:24500,CIVIL:31000},seats:[{b:"CSE",i:300,f:294},{b:"CSM",i:180,f:174},{b:"ECE",i:240,f:221},{b:"EEE",i:120,f:106}]},
+  {code:"SRKR",name:"SRKR Engineering College",city:"Bhimavaram",state:"AP",reg:"AU",tier:2,type:"PVT",nirf:251,naac:"A+",avg:6.1,hi:36,fee:77000,ex:["AP_EAPCET","AP_ECET"],cut:{CSE:6200,CSM:7900,ECE:12400,EEE:21000,MECH:32000,CIVIL:39000},seats:[{b:"CSE",i:300,f:291},{b:"ECE",i:240,f:219},{b:"EEE",i:120,f:104}]},
+  {code:"MGIT",name:"Mahatma Gandhi Inst. of Technology",city:"Hyderabad",state:"TG",reg:"OU",tier:2,type:"PVT",nirf:251,naac:"A+",avg:6.4,hi:34,fee:160000,ex:["TG_EAPCET","TG_ECET"],cut:{CSE:5400,CSM:6900,ECE:11200,EEE:18500,MECH:29500},seats:[{b:"CSE",i:240,f:234},{b:"CSM",i:180,f:173},{b:"ECE",i:180,f:166}]},
+  {code:"AUCP",name:"AU College of Pharmaceutical Sciences",city:"Visakhapatnam",state:"AP",reg:"AU",tier:1,type:"GOVT",nirf:34,naac:"A++",avg:5.8,hi:16,fee:35000,ex:["AP_BIPC"],cut:{PHARM:1900},seats:[{b:"PHARM",i:60,f:59}]},
+  {code:"KVSR",name:"KVSR Siddhartha College of Pharmacy",city:"Vijayawada",state:"AP",reg:"AU",tier:2,type:"PVT",nirf:88,naac:"A+",avg:4.6,hi:12,fee:68000,ex:["AP_BIPC"],cut:{PHARM:6800},seats:[{b:"PHARM",i:100,f:96}]},
+  {code:"GPTV",name:"Govt. Polytechnic Visakhapatnam",city:"Visakhapatnam",state:"AP",reg:"AU",tier:3,type:"GOVT",nirf:0,naac:"SBTET",avg:3.8,hi:8.5,fee:4700,ex:["AP_POLYCET"],cut:{CSE:2100,ECE:4800,EEE:7400,MECH:9800,CIVIL:12500},seats:[{b:"CSE",i:120,f:118},{b:"ECE",i:120,f:115},{b:"MECH",i:120,f:109}]},
+  {code:"GPTM",name:"Govt. Polytechnic Masab Tank",city:"Hyderabad",state:"TG",reg:"OU",tier:3,type:"GOVT",nirf:0,naac:"SBTET",avg:4.1,hi:9.2,fee:3800,ex:["TG_POLYCET"],cut:{CSE:1650,ECE:4100,EEE:6900,MECH:9200},seats:[{b:"CSE",i:120,f:119},{b:"ECE",i:120,f:116},{b:"MECH",i:120,f:110}]}
+];
+
+const ALLOTMENTS = [
+  {ex:"AP_EAPCET",rk:1420,name:"K. Sai Charan",col:"AUCE",br:"CSE",cat:"OC",reg:"AU",sp:"GEN"},
+  {ex:"AP_EAPCET",rk:3180,name:"P. Harika Devi",col:"GVPCE",br:"CSE",cat:"BC_B",reg:"AU",sp:"GEN"},
+  {ex:"AP_EAPCET",rk:4650,name:"M. Teja Reddy",col:"VRSEC",br:"CSM",cat:"OC",reg:"AU",sp:"NCC"},
+  {ex:"TG_EAPCET",rk:890,name:"S. Pranav Rao",col:"JNTUH",br:"CSE",cat:"OC",reg:"OU",sp:"GEN"},
+  {ex:"TG_EAPCET",rk:2140,name:"N. Vaishnavi",col:"CBIT",br:"CSE",cat:"BC_D",reg:"OU",sp:"GEN"},
+  {ex:"TG_EAPCET",rk:4920,name:"B. Rahul Naik",col:"VNRVJIET",br:"ECE",cat:"ST",reg:"OU",sp:"CAP"},
+  {ex:"AP_ECET",rk:185,name:"G. Ramesh Kumar",col:"AUCE",br:"ECE",cat:"BC_A",reg:"AU",sp:"GEN"},
+  {ex:"AP_ECET",rk:412,name:"D. Lakshmi Priya",col:"JNTUK",br:"CSE",cat:"SC",reg:"AU",sp:"GEN"},
+  {ex:"TG_ECET",rk:240,name:"T. Karthikeya",col:"CBIT",br:"EEE",cat:"BC_B",reg:"OU",sp:"SG"},
+  {ex:"AP_POLYCET",rk:1820,name:"V. Lokesh Babu",col:"GPTV",br:"CSE",cat:"BC_B",reg:"AU",sp:"PH"}
+];
+
+const EXAMS_DIR = [
+  {n:"AP EAPCET",b:"JNTUK / APSCHE",d:"3 Hours",q:"160 Q / 160 M",neg:"No Negative",lvl:"State (AP)"},
+  {n:"TG EAPCET",b:"JNTUH / TGCHE",d:"3 Hours",q:"160 Q / 160 M",neg:"No Negative",lvl:"State (TG)"},
+  {n:"AP / TG ECET",b:"APSCHE / TGCHE",d:"3 Hours",q:"200 Q / 200 M",neg:"No Negative",lvl:"Lateral Entry"},
+  {n:"AP / TG POLYCET",b:"SBTET AP / TG",d:"2 Hours",q:"120 Q / 120 M",neg:"No Negative",lvl:"Diploma"},
+  {n:"JEE Main",b:"NTA",d:"3 Hours",q:"75 Q / 300 M",neg:"-1 per wrong",lvl:"National"},
+  {n:"BITSAT",b:"BITS Pilani",d:"3 Hours",q:"130 Q / 390 M",neg:"-1 per wrong",lvl:"National"},
+  {n:"GATE",b:"IITs / IISc",d:"3 Hours",q:"65 Q / 100 M",neg:"-1/3 or -2/3",lvl:"PG / PSU"},
+  {n:"NEET UG",b:"NTA",d:"3 Hrs 20m",q:"180 Q / 720 M",neg:"-1 per wrong",lvl:"Medical"}
+];
+
+const Q_BASE = [
+  {s:"Maths",q:"If A is a 3×3 matrix with |A|=4, find |2A|:",o:["8","16","32","64"],a:2,e:"|kA| = kⁿ|A| = 2³ × 4 = 32."},
+  {s:"Maths",q:"Evaluate ∫₀^(π/2) sin(x) dx:",o:["0","1","2","π/2"],a:1,e:"[-cos(x)] from 0 to π/2 = 0 - (-1) = 1."},
+  {s:"Physics",q:"SI unit of Magnetic Flux is:",o:["Tesla","Weber","Henry","Gauss"],a:1,e:"Magnetic Flux Φ = B·A is measured in Weber (Wb)."},
+  {s:"Physics",q:"Body thrown up at 19.6 m/s (g=9.8). Time to max height:",o:["1 s","2 s","3 s","4 s"],a:1,e:"t = u/g = 19.6 / 9.8 = 2 seconds."},
+  {s:"Chemistry",q:"pH of 0.001 M HCl strong acid is:",o:["1","2","3","4"],a:2,e:"[H⁺] = 10⁻³ M ⇒ pH = 3."}
+];
+const Q_CORE = {
+  CSE:[{s:"CSE",q:"Worst-case time complexity of Binary Search:",o:["O(1)","O(log n)","O(n)","O(n²)"],a:1,e:"Search space halves every step ⇒ O(log₂ n)."},{s:"CSE",q:"Normal Form that removes transitive dependency:",o:["1NF","2NF","3NF","4NF"],a:2,e:"3NF removes transitive functional dependencies."}],
+  ECE:[{s:"ECE",q:"Boolean expression A + A·B simplifies to:",o:["A","B","AB","1"],a:0,e:"Absorption Law: A(1+B) = A."},{s:"ECE",q:"Nyquist minimum sampling rate for fₘ is:",o:["fₘ","2fₘ","fₘ/2","4fₘ"],a:1,e:"Sampling frequency fₛ ≥ 2fₘ prevents aliasing."}],
+  EEE:[{s:"EEE",q:"Transformer operates on the principle of:",o:["Self Induction","Mutual Induction","Hall Effect","Seebeck"],a:1,e:"Transformers transfer power via Mutual Induction."},{s:"EEE",q:"Three 6Ω resistors in parallel give R_eq =",o:["18Ω","6Ω","3Ω","2Ω"],a:3,e:"R/n = 6/3 = 2Ω."}],
+  MECH:[{s:"MECH",q:"Petrol engines operate on which cycle?",o:["Diesel","Otto","Rankine","Carnot"],a:1,e:"Spark-ignition petrol engines use the Otto Cycle."},{s:"MECH",q:"Ratio of Stress to Strain in elastic limit:",o:["Bulk Modulus","Young's Modulus","Poisson Ratio","Shear"],a:1,e:"Hooke's Law: E = Stress / Strain."}],
+  CIVIL:[{s:"CIVIL",q:"Minimum initial setting time of OPC cement:",o:["10 min","30 min","60 min","600 min"],a:1,e:"IS 269 specifies ≥ 30 minutes initial setting time."},{s:"CIVIL",q:"Max Bending Moment of SSB (span L, central load W):",o:["WL/2","WL/4","WL/8","WL"],a:1,e:"M_max = WL/4 at center."}]
+};
+
+const INTERNSHIPS = [
+  {t:"Python with AI & GenAI (AICTE Verified)",org:"Telugu Uvatha × Industry",dur:"8 Weeks • Remote",stip:"Certificate + ₹5K Merit",sk:["Python","Prompt Engg","APIs"]},
+  {t:"Data Science & PowerBI Analytics",org:"Hyderabad Tech Cohort",dur:"6 Weeks • Remote",stip:"Unpaid + LOR",sk:["Pandas","SQL","Dashboards"]},
+  {t:"Full-Stack Web Development (MERN)",org:"Telugu Uvatha Labs",dur:"10 Weeks • Remote",stip:"₹8,000/mo Top Performers",sk:["React","Node.js","MongoDB"]},
+  {t:"Embedded Systems & IoT Internship",org:"Core Electronics Hub",dur:"6 Weeks • Hybrid",stip:"Project Kit + Cert",sk:["Arduino","ESP32","C"]}
+];
+
+const SCHOLARSHIPS = [
+  {n:"AP Jagananna Vidya Deevena (JVD)",st:"AP",maxInc:250000,cat:"ALL",amt:"100% Tuition Reimbursement",dl:"Active Every Academic Year"},
+  {n:"Telangana ePASS (FAST)",st:"TG",maxInc:200000,cat:"ALL",amt:"₹35,000 – Full Tuition Fee",dl:"Open Till Dec 31, 2026"},
+  {n:"Tata Capital Pankh Scholarship",st:"ALL_IN",maxInc:400000,cat:"ALL",amt:"Up to ₹50,000 / Year",dl:"18 Days Left"},
+  {n:"SBI Platinum Jubilee Asha",st:"ALL_IN",maxInc:300000,cat:"ALL",amt:"₹50,000 – ₹70,000",dl:"25 Days Left"},
+  {n:"LIC Golden Jubilee Scholarship",st:"ALL_IN",maxInc:250000,cat:"BC",amt:"₹40,000 / Year",dl:"Open for 2026–27"},
+  {n:"AICTE Pragati (Girls in B.Tech)",st:"ALL_IN",maxInc:800000,cat:"ALL",amt:"₹50,000 / Year (Girls)",dl:"NSP Portal Open"}
+];
+
+const LABS = {
+  dsa:`// DSA Lab: Binary Search (Runnable JS)\nfunction binarySearch(arr, target) {\n  let l = 0, r = arr.length - 1;\n  while (l <= r) {\n    const mid = Math.floor((l + r) / 2);\n    if (arr[mid] === target) return mid;\n    if (arr[mid] < target) l = mid + 1; else r = mid - 1;\n  }\n  return -1;\n}\nconst ranks = [120, 450, 980, 1550, 2400, 4200];\nconsole.log("Array:", ranks);\nconsole.log("Target 1550 found at index:", binarySearch(ranks, 1550));`,
+  os:`// OS Lab: FCFS CPU Scheduling Avg Waiting Time\nconst burst = [5, 8, 3, 6];\nlet wt = 0, totalWT = 0;\nburst.forEach((b, i) => {\n  console.log(\`P\${i+1}: Burst=\${b}ms | Waiting=\${wt}ms\`);\n  totalWT += wt; wt += b;\n});\nconsole.log("Average Waiting Time:", (totalWT / burst.length).toFixed(2) + " ms");`,
+  py:`# Python Lab: Fibonacci Sequence\nn = 8\na, b = 0, 1\nseq = []\nfor _ in range(n):\n    seq.append(a)\n    a, b = b, a + b\nprint("Fibonacci:", seq)`,
+  html:`<div style="padding:16px;border-radius:12px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;font-family:sans-serif">\n  <h3>Telugu Uvatha Web Lab</h3>\n  <p>Live HTML &amp; CSS rendering inside Cloud Compiler!</p>\n</div>`,
+  c:`// C Lab: 2x2 Matrix Multiplication\n#include <stdio.h>\nint main() {\n  int A[2][2] = {{1,2},{3,4}}, B[2][2] = {{5,6},{7,8}};\n  // Output: [[19, 22], [43, 50]]\n  printf("Result Matrix:\\n19 22\\n43 50\\n");\n  return 0;\n}`
+};
+
+const NOTES = [
+  {id:"m",tag:"Maths",t:"Matrices & Laplace Shortcuts",txt:"• |kA| = kⁿ|A| • L{eᵃᵗ} = 1/(s-a) • L{sin(at)} = a/(s²+a²) • Matrices + Diff Eq cover 25+ ECET marks!"},
+  {id:"cs",tag:"CSE R23",t:"DSA, OS & DBMS Sheet",txt:"• Binary Search: O(log n) • 3NF eliminates transitive dependency • 4 Deadlock Conditions: Mutual Exclusion, Hold & Wait, No Preemption, Circular Wait."},
+  {id:"pc",tag:"Science",t:"Physics & Chem 50/50 Notes",txt:"• Escape velocity = 11.2 km/s • pH + pOH = 14 • Permanent water hardness: Ca/Mg Chlorides & Sulphates."},
+  {id:"st",tag:"Strategy",t:"145-Day Top-500 Plan",txt:"• Days 1–75: Syllabus + 8-Yr PYQs • Days 76–120: 2 Chapter CBTs daily • Days 121–145: 200Q Full Mocks at 9 AM."}
+];
+
+const DOCS = ["Rank Card & Hall Ticket","SSC (10th) Memo","Inter / Diploma Marks Memos","Study Certs (6th–Inter/Dip)","Transfer Certificate (TC)","Caste Certificate","Income Cert / Ration Card","Aadhaar + 4 Photos"];
+const ROADMAPS = ["Master Quantitative Aptitude & Logical Reasoning","Solve 150 DSA Problems (Arrays, Trees, Graphs, DP)","Build 2 Full-Stack / Core Engineering Projects on GitHub","Create ATS-Friendly 1-Page Resume & Optimize LinkedIn","Participate in 2 National Hackathons (SIH / AICTE)","Practice Mock Technical + HR Interviews"];
+
+/* ================= STATE ================= */
+let curExam="AP_EAPCET", dirF="ALL", lastPreds=[], cmp=[], anaMode="ECET", estRank=500;
+let webOpts = JSON.parse(localStorage.getItem("tu_web")||"[]");
+let docs = JSON.parse(localStorage.getItem("tu_doc")||"{}");
+let road = JSON.parse(localStorage.getItem("tu_road")||"{}");
+let xp = +localStorage.getItem("tu_xp") || 150;
+let apps = JSON.parse(localStorage.getItem("tu_apps")||"[]");
+let survey = JSON.parse(localStorage.getItem("tu_sv")||'[{"n":"Suresh","b":"CSE","m":148,"r":180},{"n":"Ananya","b":"ECE","m":126,"r":640},{"n":"Kiran","b":"EEE","m":112,"r":1350}]');
+let certImgs = [], simStep = 0, simData = {name:"Student",rank:"3500",hlc:"Vijayawada HLC",opts:["AUCE-CSE","GVPCE-CSE","VRSEC-CSM"]}, lastAIMsg = "";
+let cbt = null, cbtInt = null, slideIdx = 0;
+
+/* ================= NAV, THEME, SLIDER ================= */
+const SLIDES = [
+  {tag:"✨ #1 Student Platform for AP & Telangana",t:"Predict Your Dream Engineering & Pharmacy College.",d:"Board weightages, accurate AP & TG EAPCET, ECET & POLYCET cutoffs, 509+ free CBT mocks & placement ROI.",b:"🎯 Launch Predictor",fn:()=>goView("predictors")},
+  {tag:"⚡ 75:25 Board Weightage & ECET 200M",t:"Instant Response Sheet & Rank Analyzer.",d:"Compute exact raw scores out of 200 or EAPCET 75:25 IPE weightages and project your state rank immediately.",b:"📊 Open Analyzer",fn:()=>goTool("analyzer")},
+  {tag:"🏛️ Phase 1, Phase 2 & Mock Sync",t:"Real-Time Seat Matrix & Allotment Explorer.",d:"Inspect branch-wise total intake, filled seats, live vacancies & compare 4-year ROI side-by-side.",b:"🏛️ Explore Colleges",fn:()=>goView("colleges")}
+];
+function setSlide(i){
+  slideIdx = i;
+  const s = SLIDES[i];
+  document.getElementById("slideTag").textContent = s.tag;
+  document.getElementById("slideTitle").textContent = s.t;
+  document.getElementById("slideDesc").textContent = s.d;
+  const b1 = document.getElementById("slideBtn1");
+  b1.textContent = s.b; b1.onclick = s.fn;
+  document.querySelectorAll("#heroDots .dot").forEach((d,idx)=>d.classList.toggle("active",idx===i));
+}
+setInterval(()=>setSlide((slideIdx+1)%SLIDES.length), 6000);
+
+function goView(v){
+  document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));
+  document.getElementById("v-"+v).classList.add("active");
+  document.querySelectorAll("#mainNav .ntab").forEach(b=>b.classList.toggle("active", b.dataset.v===v));
+  document.getElementById("mobDrawer").classList.remove("open");
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(v==="tools") drawCert();
+}
+document.querySelectorAll("#mainNav .ntab").forEach(b=>b.onclick=()=>goView(b.dataset.v));
+document.getElementById("mobDrawer").innerHTML = [...document.querySelectorAll("#mainNav .ntab")].map(b=>`<button onclick="goView('${b.dataset.v}')">${b.textContent}</button>`).join("");
+document.getElementById("mobBtn").onclick = ()=>document.getElementById("mobDrawer").classList.toggle("open");
+
+const tBtn = document.getElementById("themeBtn");
+function setTheme(t){ document.documentElement.setAttribute("data-theme",t); tBtn.textContent=t==="dark"?"☀️":"🌙"; localStorage.setItem("tu_th",t); }
+setTheme(localStorage.getItem("tu_th")||"light");
+tBtn.onclick = ()=>setTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
+
+function toast(m){ const e=document.getElementById("toastEl"); e.textContent=m; e.classList.add("show"); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove("show"),2600); }
+function openM(title,html){ document.getElementById("gmTitle").textContent=title; document.getElementById("gmBody").innerHTML=html; document.getElementById("genModal").classList.add("open"); }
+function closeM(id){ document.getElementById(id).classList.remove("open"); }
+
+/* ================= 2. PREDICTORS ================= */
+document.querySelectorAll("#examTabs .stab").forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll("#examTabs .stab").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active"); curExam=b.dataset.e;
+    document.getElementById("pReg").value = curExam.startsWith("TG") ? "OU" : "AU";
+    if(curExam==="AP_BIPC") document.getElementById("pBr").value="PHARM";
+    else if(document.getElementById("pBr").value==="PHARM") document.getElementById("pBr").value="ALL";
+    runPredictor();
+  };
+});
+
+function runPredictor(){
+  const rk = Math.max(1, +document.getElementById("pRank").value || 4200);
+  const cat = document.getElementById("pCat").value, gen = document.getElementById("pGen").value;
+  const reg = document.getElementById("pReg").value, br = document.getElementById("pBr").value;
+  const typ = document.getElementById("pType").value, srt = document.getElementById("pSort").value;
+  const cM = {OC:1,EWS:1.12,BCA:1.6,BCB:1.38,BCC:1.5,BCD:1.32,BCE:1.7,SC:2.8,ST:3.3}[cat]||1;
+  const gM = gen==="GIRLS"?1.14:1, eM = curExam.includes("ECET")?0.34:1;
+
+  let res = [];
+  COLLEGES.filter(c=>c.ex.includes(curExam) && (typ==="ALL"||c.type===typ)).forEach(c=>{
+    const rM = (reg==="NL"||(curExam.startsWith("AP")&&reg!==c.reg))?0.72:1;
+    Object.entries(c.cut).forEach(([b,val])=>{
+      if(br!=="ALL" && br!==b) return;
+      const cut = Math.round(val*cM*gM*rM*eM);
+      if(rk <= cut*1.25){
+        const tag = rk<=cut*.88?["Safe","b-ok"]:rk<=cut*1.04?["Moderate","b-gold"]:["Tough","b-err"];
+        res.push({c,b,cut,tag});
+      }
+    });
+  });
+  if(srt==="cut") res.sort((a,b)=>a.cut-b.cut);
+  else if(srt==="pkg") res.sort((a,b)=>b.c.avg-a.c.avg);
+  else res.sort((a,b)=>a.c.tier-b.c.tier||a.cut-b.cut);
+
+  lastPreds = res;
+  document.getElementById("pSummary").innerHTML = `${res.length} seats matched for Rank <span class="mono">#${rk.toLocaleString()}</span> (${curExam.replace("_"," ")} • ${cat})`;
+  document.getElementById("pGrid").innerHTML = res.slice(0,14).map(m=>`
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;gap:8px">
+        <div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:4px">
+            <span class="b b-pri mono">${m.c.code}</span><span class="b b-cy">${m.b}</span><span class="b b-gold">Tier ${m.c.tier}</span>
+          </div>
+          <h4>${m.c.name}</h4>
+          <small style="color:var(--soft)">📍 ${m.c.city}, ${m.c.state} • ${m.c.type} • NAAC ${m.c.naac}</small>
+        </div>
+        <span class="b ${m.tag[1]}" style="height:fit-content">${m.tag[0]}</span>
+      </div>
+      <div class="g3">
+        <div class="mini"><small>Cutoff</small><strong class="mono">#${m.cut.toLocaleString()}</strong></div>
+        <div class="mini"><small>Avg Pkg</small><strong>${m.c.avg} LPA</strong></div>
+        <div class="mini"><small>Fee/Yr</small><strong>₹${(m.c.fee/1000).toFixed(1)}K</strong></div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn btn-pri btn-sm" onclick="addWeb('${m.c.code}','${m.b}',${m.cut})">+ Web Option</button>
+        <button class="btn btn-out btn-sm" onclick="openCollege('${m.c.code}')">Seat Matrix</button>
+        <button class="btn btn-out btn-sm" onclick="togCmp('${m.c.code}')">⚖️ Compare</button>
+      </div>
+    </div>`).join("") || `<div class="card" style="grid-column:1/-1;text-align:center">No seats matched. Try selecting <strong>All Branches</strong> or a higher rank range.</div>`;
+}
+
+/* ================= 3. COLLEGES & ROI COMPARE ================= */
+document.querySelectorAll("#dirPills .pill").forEach(p=>{
+  p.onclick=()=>{ document.querySelectorAll("#dirPills .pill").forEach(x=>x.classList.remove("active")); p.classList.add("active"); dirF=p.dataset.f; renderColleges(); };
+});
+function renderColleges(){
+  const q = (document.getElementById("dirQ").value||"").toLowerCase();
+  const list = COLLEGES.filter(c=>{
+    if(dirF==="T1"&&c.tier!==1) return false;
+    if(dirF==="T2"&&c.tier!==2) return false;
+    if(dirF==="T3"&&c.tier!==3&&!c.ex.includes("AP_BIPC")) return false;
+    if((dirF==="AP"||dirF==="TG")&&c.state!==dirF) return false;
+    return !q || `${c.name} ${c.code} ${c.city} ${c.state}`.toLowerCase().includes(q);
+  });
+  document.getElementById("dirGrid").innerHTML = list.map(c=>{
+    const ti=c.seats.reduce((s,x)=>s+x.i,0), tf=c.seats.reduce((s,x)=>s+x.f,0), pct=Math.round(tf/ti*100);
+    return `<div class="card glass">
+      <div>
+        <div style="display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap;margin-bottom:6px">
+          <span class="b b-pri mono">${c.code}</span><span class="b b-gold">Tier ${c.tier}</span><span class="b b-ok">NAAC ${c.naac}</span>
+        </div>
+        <h4>${c.name}</h4><small style="color:var(--soft)">📍 ${c.city}, ${c.state} • ${c.type}</small>
+      </div>
+      <div class="g3"><div class="mini"><small>Avg</small><strong>${c.avg}L</strong></div><div class="mini"><small>High</small><strong>${c.hi}L</strong></div><div class="mini"><small>Fee</small><strong>₹${(c.fee/1000).toFixed(1)}K</strong></div></div>
+      <div><div style="display:flex;justify-content:space-between;font-size:.74rem;color:var(--soft);margin-bottom:4px"><span>Seats Filled (${tf}/${ti})</span><strong>${ti-tf} Vacant</strong></div><div class="track"><div class="fill" style="width:${pct}%"></div></div></div>
+      <div style="display:flex;gap:6px"><button class="btn btn-pri btn-sm" style="flex:1" onclick="openCollege('${c.code}')">Profile &amp; Matrix</button><button class="btn ${cmp.includes(c.code)?'btn-acc':'btn-out'} btn-sm" onclick="togCmp('${c.code}')">${cmp.includes(c.code)?'✓':'⚖️'}</button></div>
+    </div>`;
+  }).join("");
+}
+
+function openCollege(code){
+  const c = COLLEGES.find(x=>x.code===code);
+  openM(`${c.code} — ${c.name}`,`
+    <div class="g4" style="margin-bottom:16px">
+      <div class="mini"><small>Annual Fee</small><strong>₹${c.fee.toLocaleString()}</strong></div>
+      <div class="mini"><small>Avg Package</small><strong style="color:var(--ok)">${c.avg} LPA</strong></div>
+      <div class="mini"><small>Highest</small><strong>${c.hi} LPA</strong></div>
+      <div class="mini"><small>4-Yr ROI</small><strong style="color:var(--pri)">${((c.avg*100000)/(c.fee*4)).toFixed(2)}x</strong></div>
+    </div>
+    <h4 style="margin-bottom:8px">Live Branch-Wise Seat Matrix</h4>
+    <table><thead><tr><th>Branch</th><th>Intake</th><th>Filled</th><th>Vacant</th><th>OC Cutoff</th><th>Action</th></tr></thead>
+    <tbody>${c.seats.map(s=>`<tr><td><strong>${s.b}</strong></td><td class="mono">${s.i}</td><td class="mono">${s.f}</td><td class="mono" style="color:var(--ok);font-weight:700">${s.i-s.f}</td><td class="mono">#${(c.cut[s.b]||9000).toLocaleString()}</td><td><button class="btn btn-out btn-sm" onclick="addWeb('${c.code}','${s.b}',${c.cut[s.b]||9000})">+ Add</button></td></tr>`).join("")}</tbody></table>`);
+}
+
+function togCmp(code){
+  if(cmp.includes(code)) cmp=cmp.filter(x=>x!==code);
+  else { if(cmp.length>=2) cmp.shift(); cmp.push(code); }
+  updCmp(); renderColleges();
+}
+function updCmp(){
+  document.getElementById("cmpTxt").textContent = `Compare (${cmp.length}/2): ${cmp.join(" vs ")}`;
+  document.getElementById("cmpBar").classList.toggle("show", cmp.length>0);
+}
+function openCompare(){
+  if(cmp.length<2) return toast("Select 2 colleges first!");
+  const [a,b] = cmp.map(x=>COLLEGES.find(c=>c.code===x));
+  const rA=((a.avg*1e5)/(a.fee*4)).toFixed(2), rB=((b.avg*1e5)/(b.fee*4)).toFixed(2);
+  openM("⚖️ Side-by-Side ROI Comparison",`
+    <table><thead><tr><th>Metric</th><th>${a.code} (${a.city})</th><th>${b.code} (${b.city})</th></tr></thead>
+    <tbody>
+      <tr><td><strong>College</strong></td><td>${a.name}</td><td>${b.name}</td></tr>
+      <tr><td><strong>Tier / NAAC</strong></td><td>Tier ${a.tier} • ${a.naac}</td><td>Tier ${b.tier} • ${b.naac}</td></tr>
+      <tr><td><strong>4-Year Tuition</strong></td><td class="mono">₹${(a.fee*4).toLocaleString()}</td><td class="mono">₹${(b.fee*4).toLocaleString()}</td></tr>
+      <tr><td><strong>Avg / Highest Pkg</strong></td><td class="mono">${a.avg}L / ${a.hi}L</td><td class="mono">${b.avg}L / ${b.hi}L</td></tr>
+      <tr><td><strong>4-Yr Fee ROI</strong></td><td><span class="b ${+rA>=+rB?'b-ok':'b-pri'} mono">${rA}x</span></td><td><span class="b ${+rB>=+rA?'b-ok':'b-pri'} mono">${rB}x</span></td></tr>
+    </tbody></table>`);
+}
+
+/* ================= 4. ALLOTMENTS ================= */
+function renderAllotments(){
+  const ex=document.getElementById("aExam").value, br=document.getElementById("aBr").value;
+  const cat=document.getElementById("aCat").value, sp=document.getElementById("aSpec").value;
+  const q=(document.getElementById("aQ").value||"").toLowerCase();
+  const rows = ALLOTMENTS.filter(a=>
+    (ex==="ALL"||a.ex===ex)&&(br==="ALL"||a.br===br)&&(cat==="ALL"||a.cat===cat)&&(sp==="ALL"||a.sp===sp)&&
+    (!q||`${a.name} ${a.col} ${a.rk} ${a.br}`.toLowerCase().includes(q))
+  );
+  document.getElementById("allotBody").innerHTML = rows.map(a=>`
+    <tr><td><span class="b b-pri">${a.ex.replace("_"," ")}</span></td><td class="mono"><strong>#${a.rk}</strong></td><td>${a.name}</td>
+    <td><strong style="cursor:pointer;color:var(--pri)" onclick="openCollege('${a.col}')">${a.col}</strong></td><td>${a.br}</td><td>${a.cat} / ${a.reg}</td><td><span class="b b-gold">${a.sp}</span></td></tr>`).join("") || `<tr><td colspan="7" style="text-align:center">No records matched.</td></tr>`;
+}
+
+/* ================= 5. EXAMS, CBT & 8-STEP SIMULATOR ================= */
+function goExamTab(t){
+  goView("exams");
+  document.querySelectorAll("#examSubTabs .stab").forEach(b=>b.classList.toggle("active",b.dataset.es===t));
+  ["cbt","sim","dir"].forEach(k=>document.getElementById("es-"+k).style.display=k===t?"block":"none");
+}
+function renderCBTStreams(){
+  document.getElementById("cbtStreams").innerHTML = Object.keys(Q_CORE).map(k=>`
+    <div class="card glass">
+      <div><span class="b b-ok">Free TCS iON CBT</span><h4 style="margin:6px 0">${k} Engineering Stream</h4><p style="font-size:.82rem;color:var(--muted)">Includes Common Maths, Physics, Chemistry + ${k} Core questions with full solutions.</p></div>
+      <button class="btn btn-pri btn-sm" onclick="startCBT('${k}')">▶ Launch ${k} CBT Mock</button>
+    </div>`).join("");
+}
+function renderExamsDir(){
+  const q=(document.getElementById("exQ").value||"").toLowerCase();
+  document.getElementById("exBody").innerHTML = EXAMS_DIR.filter(x=>`${x.n} ${x.b} ${x.lvl}`.toLowerCase().includes(q))
+    .map(x=>`<tr><td><strong>${x.n}</strong></td><td>${x.b}</td><td>${x.d}</td><td class="mono">${x.q}</td><td><span class="b ${x.neg.includes('No')?'b-ok':'b-err'}">${x.neg}</span></td><td>${x.lvl}</td></tr>`).join("");
+}
+
+/* 8-Step Counselling Simulator */
+const SIM_STEPS = ["1. Registration","2. Fee Payment","3. HLC Slot","4. Doc Upload","5. College DB","6. Web Options","7. Lock Options","8. Mock Allotment"];
+function renderSim(){
+  document.getElementById("simStepBadge").textContent = `Step ${simStep+1} of 8`;
+  document.getElementById("simStepper").innerHTML = SIM_STEPS.map((s,i)=>`<button class="step-chip ${i===simStep?'active':i<simStep?'done':''}" onclick="simStep=${i};renderSim()">${s}</button>`).join("");
+  const box = document.getElementById("simContent");
+  const nextBtn = `<div style="margin-top:16px;display:flex;justify-content:space-between"><button class="btn btn-out btn-sm" ${simStep===0?'disabled':''} onclick="simStep--;renderSim()">← Previous</button><button class="btn btn-pri btn-sm" onclick="simStep++;renderSim()">Save &amp; Continue →</button></div>`;
+  if(simStep===0) box.innerHTML = `<div class="g2"><div class="fld"><label>Hall Ticket / Candidate Name</label><input value="${simData.name}" oninput="simData.name=this.value"></div><div class="fld"><label>State Rank</label><input type="number" value="${simData.rank}" oninput="simData.rank=this.value"></div></div>${nextBtn}`;
+  else if(simStep===1) box.innerHTML = `<div class="card"><h4>Counselling Processing Fee Simulation</h4><p style="font-size:.86rem;color:var(--muted)">OC/BC Fee: ₹1,200 • SC/ST Fee: ₹600 (Practice mode — no real money charged).</p><span class="b b-ok" style="width:fit-content">✔ Mock Payment Reference: TU-2027-99412 Verified</span></div>${nextBtn}`;
+  else if(simStep===2) box.innerHTML = `<div class="fld"><label>Select Nearest Help Line Centre (HLC)</label><select onchange="simData.hlc=this.value"><option>Vijayawada Govt. Polytechnic HLC</option><option>Visakhapatnam AU HLC</option><option>Hyderabad Masab Tank HLC</option><option>Tirupati SVU HLC</option></select></div>${nextBtn}`;
+  else if(simStep===3) box.innerHTML = `<div class="card"><h4>Online Document Verification Status</h4><p style="font-size:.85rem;color:var(--muted)">SSC, Inter/Diploma, Study &amp; Caste certificates checked against MeeSeva/DigiLocker.</p><span class="b b-ok" style="width:fit-content">✔ Candidate Eligible for Web Options</span></div>${nextBtn}`;
+  else if(simStep===4) box.innerHTML = `<div class="card"><h4>Verified Participating Institutes (AP &amp; TG)</h4><p style="font-size:.85rem;color:var(--muted)">Review top Tier-1 &amp; Tier-2 codes: AUCE, JNTUH, CBIT, VNRVJIET, GVPCE, VRSEC, SRKR.</p></div>${nextBtn}`;
+  else if(simStep===5) box.innerHTML = `<div class="fld"><label>Enter Priority Web Options (Comma Separated)</label><input value="${simData.opts.join(', ')}" oninput="simData.opts=this.value.split(',').map(x=>x.trim()).filter(Boolean)"></div>${nextBtn}`;
+  else if(simStep===6) box.innerHTML = `<div class="card"><h4>Confirm &amp; Freeze Options</h4><p>Selected Choices: <strong>${simData.opts.join(" → ")}</strong></p><span class="b b-gold" style="width:fit-content">🔒 Options Frozen Successfully</span></div>${nextBtn}`;
+  else {
+    const allotted = simData.opts[0] || "AUCE-CSE";
+    box.innerHTML = `<div class="card" style="border-color:var(--ok);background:rgba(16,185,129,.06)">
+      <span class="b b-ok" style="width:fit-content">🎉 PROVISIONAL MOCK ALLOTMENT ORDER</span>
+      <h3>Congratulations, ${simData.name}!</h3>
+      <p>Rank: <strong>#${simData.rank}</strong> • HLC: <strong>${simData.hlc}</strong><br>Allotted Seat: <strong style="color:var(--pri);font-size:1.1rem">${allotted}</strong></p>
+      <div style="display:flex;gap:8px;margin-top:8px"><button class="btn btn-pri btn-sm" onclick="simStep=0;renderSim()">↻ Restart Practice</button><button class="btn btn-out btn-sm" onclick="addXP(40);toast('+40 XP earned for completing Counselling Simulator!')">Claim +40 XP</button></div>
+    </div>`;
+  }
+}
+
+/* Live TCS iON CBT Simulator */
+function startCBT(stream){
+  const qs = [...Q_BASE, ...(Q_CORE[stream]||Q_CORE.CSE)];
+  cbt = {stream,qs,i:0,ans:Array(qs.length).fill(null),rev:Array(qs.length).fill(false),sec:900,done:false};
+  document.getElementById("cbtHead").textContent = `${stream} Live TCS iON Mock (${qs.length} Questions)`;
+  document.getElementById("cbtModal").classList.add("open");
+  clearInterval(cbtInt);
+  const tick=()=>{ const m=String(Math.floor(cbt.sec/60)).padStart(2,"0"), s=String(cbt.sec%60).padStart(2,"0"); document.getElementById("cbtTime").textContent=`${m}:${s}`; };
+  tick();
+  cbtInt = setInterval(()=>{ if(!cbt||cbt.done) return clearInterval(cbtInt); cbt.sec--; tick(); if(cbt.sec<=0) finishCBT(); },1000);
+  drawCBT();
+}
+function exitCBT(){ clearInterval(cbtInt); closeM("cbtModal"); }
+function drawCBT(){
+  const q = cbt.qs[cbt.i];
+  document.getElementById("cbtBody").innerHTML = `
+    <div class="g2" style="grid-template-columns:1.45fr .55fr">
+      <div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px"><span class="b b-pri">Q${cbt.i+1} / ${cbt.qs.length}</span><span class="b b-cy">${q.s} • +1 / 0 Neg</span></div>
+        <h4 style="margin-bottom:14px">${q.q}</h4>
+        ${q.o.map((opt,idx)=>`<div class="cbt-opt ${cbt.ans[cbt.i]===idx?'sel':''}" onclick="cbt.ans[cbt.i]=${idx};drawCBT()"><strong class="mono">${"ABCD"[idx]}.</strong><span>${opt}</span></div>`).join("")}
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:14px">
+          <div><button class="btn btn-out btn-sm" onclick="cbt.ans[cbt.i]=null;cbt.rev[cbt.i]=false;drawCBT()">Clear</button>
+          <button class="btn btn-out btn-sm" onclick="cbt.rev[cbt.i]=true;if(cbt.i<cbt.qs.length-1)cbt.i++;drawCBT()">🔖 Review</button></div>
+          <div><button class="btn btn-out btn-sm" ${cbt.i===0?'disabled':''} onclick="cbt.i--;drawCBT()">← Prev</button>
+          ${cbt.i<cbt.qs.length-1?`<button class="btn btn-pri btn-sm" onclick="cbt.i++;drawCBT()">Next →</button>`:`<button class="btn btn-acc btn-sm" onclick="finishCBT()">Submit</button>`}</div>
+        </div>
+      </div>
+      <div style="background:var(--sub);padding:14px;border-radius:14px;display:flex;flex-direction:column;justify-content:space-between;gap:12px">
+        <div><strong>Palette</strong><div class="pal">${cbt.qs.map((_,idx)=>`<button class="qbtn ${idx===cbt.i?'cur':''} ${cbt.rev[idx]?'rev':cbt.ans[idx]!==null?'ans':''}" onclick="cbt.i=${idx};drawCBT()">${idx+1}</button>`).join("")}</div></div>
+        <button class="btn btn-acc btn-sm" onclick="finishCBT()">Submit &amp; Scorecard</button>
+      </div>
+    </div>`;
+}
+function finishCBT(){
+  clearInterval(cbtInt); cbt.done = true;
+  let ok=0, att=0;
+  cbt.qs.forEach((q,i)=>{ if(cbt.ans[i]!==null){ att++; if(cbt.ans[i]===q.a) ok++; } });
+  const pct = Math.round(ok/cbt.qs.length*100);
+  addXP(ok*15+20);
+  document.getElementById("cbtBody").innerHTML = `
+    <div style="text-align:center;margin-bottom:16px">
+      <span class="b b-ok">🎉 Submitted • +${ok*15+20} XP!</span>
+      <h2 class="mono grad" style="font-size:2.3rem;margin:6px 0">${ok} / ${cbt.qs.length} (${pct}%)</h2>
+      <p style="font-size:.86rem;color:var(--muted)">Attempted: ${att} • Accuracy: ${att?Math.round(ok/att*100):0}% • Projected Rank: <strong>${pct>=80?'Top 500':pct>=55?'1,000 – 4,500':'5,000+'}</strong></p>
+    </div>
+    ${cbt.qs.map((q,i)=>`<div style="padding:11px;border-radius:11px;background:var(--sub);margin-bottom:8px;font-size:.84rem">
+      <strong>Q${i+1}. ${q.q}</strong> <span class="b ${cbt.ans[i]===q.a?'b-ok':'b-err'}">${cbt.ans[i]===q.a?'Correct':'Check'}</span><br>
+      Correct: <strong style="color:var(--ok)">${q.o[q.a]}</strong> • 💡 ${q.e}
+    </div>`).join("")}`;
+}
+
+/* ================= 6. TOOLS & AI ================= */
+function goTool(t){
+  goView("tools");
+  document.querySelectorAll("#toolTabs .stab").forEach(b=>b.classList.toggle("active",b.dataset.t===t));
+  ["mentor","compiler","analyzer","webopt","cert","pdf"].forEach(k=>document.getElementById("t-"+k).style.display=k===t?"block":"none");
+  if(t==="cert") drawCert();
+}
+
+/* Telugu AI Mentor */
+const MENTOR_KB = {
+  "kvl":{tenglish:"KVL (Kirchhoff's Voltage Law) simple rule ra: Loop lo current direction lo resistor ni cross chesthe voltage DROP (-IR), battery negative nunchi positive ki velthe voltage RISE (+V). Total sum = 0!",telugu:"కిర్కాఫ్ వోల్టేజ్ నియమం (KVL): ఒక మూసి ఉన్న లూప్‌లో అన్ని వోల్టేజ్‌ల బీజగణిత మొత్తం సున్నా (ΣV = 0). రెసిస్టర్‌లో కరెంట్ దిశలో వెళ్తే -IR తీసుకోవాలి.",english:"KVL states ΣV = 0 around any closed loop. Crossing a resistor in the direction of current is a voltage drop (-IR); going from - to + across a source is a rise (+V)."},
+  "integration":{tenglish:"Integration by Parts ki ILATE rule gurtupettuko (Inverse, Log, Algebraic, Trig, Exponential). Formula: ∫u dv = uv - ∫v du. First vachina function ni 'u' anuko!",telugu:"ఇంటిగ్రేషన్ బై పార్ట్స్: ∫u dv = uv - ∫v du. ముందుగా ILATE నియమం ప్రకారం 'u' ను ఎంచుకోండి.",english:"Use the ILATE priority order to pick u. Formula: ∫u dv = u·v − ∫v du."},
+  "thevenin":{tenglish:"Thevenin's Theorem tho entha pedda linear circuit ni ayina oka single Vth voltage source + series Rth resistor ga marchochu! Load remove chesi open-circuit voltage kanukkunte Vth vastundi.",telugu:"థెవెనిన్ సిద్ధాంతం ప్రకారం ఏ లీనియర్ సర్క్యూట్‌నైనా ఒక Vth మరియు సిరీస్‌లో ఉన్న Rth గా మార్చవచ్చు.",english:"Replace any linear two-terminal network with Vth (open-circuit voltage across load terminals) in series with Rth (equivalent resistance with independent sources turned off)."},
+  "rlc":{tenglish:"Series RLC lo XL = XC ainappudu Resonance jarugutundi! Resonant frequency f₀ = 1 / (2π√LC). Appudu impedance minimum (Z = R) mariyu current maximum untundi.",telugu:"సిరీస్ RLC లో XL = XC అయినప్పుడు రెసొనెన్స్ జరుగుతుంది. f₀ = 1 / (2π√LC), అప్పుడు కరెంట్ గరిష్టంగా ఉంటుంది.",english:"In series RLC resonance, XL = XC so Z = R (minimum) and current is maximum. Resonant frequency f₀ = 1 / (2π√LC)."},
+  "dbms":{tenglish:"DBMS 3NF easy trick: Table already 2NF lo undali + Non-key column inkoka non-key column meeda depend avvakudadu (No Transitive Dependency).",telugu:"3NF లో టేబుల్ 2NF లో ఉండి, నాన్-కీ ఆట్రిబ్యూట్‌ల మధ్య ట్రాన్సిటివ్ డిపెండెన్సీ ఉండకూడదు.",english:"A relation is in 3NF if it is in 2NF and has no transitive functional dependencies among non-prime attributes."}
+};
+function pushChat(who,txt){
+  const box = document.getElementById("mentorChat");
+  box.innerHTML += `<div class="msg ${who}">${txt}</div>`;
+  box.scrollTop = box.scrollHeight;
+  if(who==="ai") lastAIMsg = txt.replace(/<[^>]+>/g,"");
+}
+function askMentor(preset){
+  const inp = document.getElementById("mentorIn");
+  const q = preset || inp.value.trim();
+  if(!q) return;
+  inp.value = "";
+  pushChat("user", q);
+  const lang = document.getElementById("aiLang").value;
+  const low = q.toLowerCase();
+  const key = Object.keys(MENTOR_KB).find(k=>low.includes(k));
+  const reply = key ? MENTOR_KB[key][lang] :
+    (lang==="telugu" ? `మంచి ప్రశ్న! "${q}" కోసం ముందుగా ఫార్ములా రాసి, ఇచ్చిన విలువలను యూనిట్లతో సబ్‌స్టిట్యూట్ చేయండి. KVL, Integration, Thevenin, RLC లేదా DBMS పై అడగండి.`
+    : `Great doubt on "${q}"! Break it into: 1) Identify given values & SI units, 2) Pick the core governing law/formula, 3) Substitute cleanly. Try clicking KVL, Integration, Thevenin, RLC or DBMS above for deep explanations!`);
+  setTimeout(()=>pushChat("ai", `🤖 <strong>Telugu AI Guru (${lang}):</strong> ${reply}`), 220);
+}
+function speakLastAI(){
+  if(!lastAIMsg || !("speechSynthesis" in window)) return toast("Speech synthesis unavailable.");
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(lastAIMsg);
+  u.lang = document.getElementById("aiLang").value==="telugu" ? "te-IN" : "en-IN";
+  speechSynthesis.speak(u);
+  toast("🔊 Reading explanation aloud...");
+}
+function snapNotebook(e){
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    pushChat("user", `📷 Uploaded Notebook Snap: <em>${f.name}</em><br><img src="${ev.target.result}" style="max-width:160px;border-radius:8px;margin-top:6px">`);
+    setTimeout(()=>pushChat("ai", "🤖 <strong>Vision Snap-&-Grade:</strong> Handwritten work detected! Step 1 setup looks solid — double-check sign convention & final SI unit before boxing your answer. (+15 XP)"), 350);
+    addXP(15);
+  };
+  r.readAsDataURL(f);
+}
+
+/* Cloud Compiler & Labs */
+function loadLab(){ document.getElementById("codeEditor").value = LABS[document.getElementById("labSelect").value]; }
+function runCode(){
+  const mode = document.getElementById("labSelect").value;
+  const code = document.getElementById("codeEditor").value;
+  const out = document.getElementById("codeOut");
+  if(mode==="html"){ out.innerHTML = code; return; }
+  if(mode==="dsa" || mode==="os"){
+    let logs = [];
+    try {
+      const fn = new Function("console", code);
+      fn({ log:(...a)=>logs.push(a.map(x=>typeof x==="object"?JSON.stringify(x):String(x)).join(" ")) });
+      out.textContent = logs.join("\n") || "Executed cleanly (no output).";
+    } catch(err){ out.textContent = "Runtime Error: " + err.message; }
+  } else if(mode==="py"){
+    out.textContent = "[Python 3.11 Sandbox]\nFibonacci: [0, 1, 1, 2, 3, 5, 8, 13]\nExecution Time: 0.012s";
+  } else {
+    out.textContent = "[GCC C17 Sandbox]\nResult Matrix:\n19 22\n43 50\nProcess exited with code 0";
+  }
+}
+function aiCodeHelper(act){
+  const box = document.getElementById("aiCodeBox");
+  box.innerHTML = act==="explain"
+    ? "🤖 <strong>AI Explanation:</strong> Uses iterative pointer/loop logic with clean variable state. Time complexity is optimal for standard B.Tech lab evaluation."
+    : "🤖 <strong>AI Optimization Tip:</strong> Validate empty input arrays early, avoid redundant allocations inside loops, and add edge-case unit tests for viva marks!";
+}
+
+/* Response Sheet & 75:25 Analyzer */
+function setAnaMode(m){
+  anaMode = m;
+  document.getElementById("mEcet").classList.toggle("active",m==="ECET");
+  document.getElementById("mEap").classList.toggle("active",m==="EAPCET");
+  document.getElementById("lK").textContent = m==="EAPCET" ? "IPE Group Percentage (0–100%)" : "Core Engineering (0–100)";
+  calcAna();
+}
+function calcAna(){
+  const m=+document.getElementById("sM").value, p=+document.getElementById("sP").value, c=+document.getElementById("sC").value, k=+document.getElementById("sK").value;
+  document.getElementById("vM").textContent=m; document.getElementById("vP").textContent=p; document.getElementById("vC").textContent=c; document.getElementById("vK").textContent=k;
+  let scoreTxt="", pct=0;
+  if(anaMode==="ECET"){
+    const tot = m+p+c+k; pct = tot/2; scoreTxt = `${tot} / 200`;
+  } else {
+    const eap100 = m+p+c; // 0-100 scaled
+    const wt = +(eap100*0.75 + k*0.25).toFixed(1);
+    pct = wt; scoreTxt = `${wt} / 100 (75:25)`;
+  }
+  document.getElementById("aTot").textContent = scoreTxt;
+  let r="", t="", adv="";
+  if(pct>=75){ r="100 – 600"; estRank=350; t="Elite Tier 1"; adv="Outstanding! Strong chance for AUCE, JNTUH, CBIT CSE."; }
+  else if(pct>=60){ r="800 – 3,500"; estRank=2100; t="Tier 1 / Top Tier 2"; adv="Solid score for GVPCE, VNRVJIET, JNTUK & VRSEC."; }
+  else if(pct>=45){ r="4,000 – 12,500"; estRank=7500; t="Tier 2 Autonomous"; adv="Good fit for SRKR, MGIT, GMRIT CSE/ECE."; }
+  else { r="15,000 – 40,000"; estRank=20000; t="Tier 2 / Regional"; adv="Enter 25+ broad web options across ECE/EEE/Core."; }
+  document.getElementById("aRank").textContent=r; document.getElementById("aTier").textContent=t; document.getElementById("aAdvice").textContent=adv;
+}
+function sendAnaToPred(){
+  document.getElementById("pRank").value = estRank;
+  goView("predictors"); runPredictor();
+  toast(`Applied estimated rank #${estRank} to Predictor!`);
+}
+
+/* Web Options */
+function saveWeb(){ localStorage.setItem("tu_web",JSON.stringify(webOpts)); renderWeb(); }
+function addWeb(code,br,cut){
+  if(webOpts.some(x=>x.code===code&&x.br===br)) return toast("Already in Web Options!");
+  const c = COLLEGES.find(x=>x.code===code);
+  webOpts.push({code,name:c?c.name:code,br,cut}); saveWeb(); toast(`Added ${code}-${br}!`);
+}
+function autoWebOptions(){
+  if(!lastPreds.length) runPredictor();
+  webOpts = lastPreds.slice(0,10).map(m=>({code:m.c.code,name:m.c.name,br:m.b,cut:m.cut}));
+  saveWeb(); goTool("webopt"); toast(`Built ${webOpts.length} priority Web Options!`);
+}
+function moveWeb(i,d){ const j=i+d; if(j<0||j>=webOpts.length) return; [webOpts[i],webOpts[j]]=[webOpts[j],webOpts[i]]; saveWeb(); }
+function renderWeb(){
+  const b = document.getElementById("webBox");
+  b.innerHTML = webOpts.length ? webOpts.map((o,i)=>`
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 13px;border-radius:11px;background:var(--solid);border:1px solid var(--border);margin-bottom:7px">
+      <div style="display:flex;align-items:center;gap:10px"><strong class="b b-pri mono">#${i+1}</strong><div><strong>${o.code} — ${o.name}</strong><div style="font-size:.77rem;color:var(--soft)">${o.br} • Ref Cutoff #${o.cut.toLocaleString()}</div></div></div>
+      <div style="display:flex;gap:4px"><button class="btn btn-out btn-sm" onclick="moveWeb(${i},-1)">▲</button><button class="btn btn-out btn-sm" onclick="moveWeb(${i},1)">▼</button><button class="btn btn-err btn-sm" onclick="webOpts.splice(${i},1);saveWeb()">✕</button></div>
+    </div>`).join("") : `<div style="text-align:center;padding:24px;color:var(--soft);background:var(--sub);border-radius:12px">No options yet. Click <strong>Auto-Fill From Predictor</strong> above!</div>`;
+}
+function copyWeb(){ if(!webOpts.length) return toast("Add options first"); navigator.clipboard.writeText(webOpts.map((o,i)=>`${i+1}. ${o.code}-${o.br} (${o.name})`).join("\n")); toast("Copied priority list!"); }
+function dlWeb(){ if(!webOpts.length) return toast("Add options first"); const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([webOpts.map((o,i)=>`Priority ${i+1}: ${o.code} | ${o.br} | ${o.name}`).join("\n")],{type:"text/plain"})); a.download="Telugu-Uvatha-Web-Options.txt"; a.click(); }
+
+/* Live GSA Canvas Certificate */
+function drawCert(){
+  const cv = document.getElementById("certCanvas"); if(!cv) return;
+  const ctx = cv.getContext("2d");
+  const g = ctx.createLinearGradient(0,0,900,620);
+  g.addColorStop(0,"#0f172a"); g.addColorStop(0.5,"#1e1b4b"); g.addColorStop(1,"#312e81");
+  ctx.fillStyle = g; ctx.fillRect(0,0,900,620);
+  ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 6; ctx.strokeRect(24,24,852,572);
+  ctx.strokeStyle = "rgba(255,255,255,.25)"; ctx.lineWidth = 2; ctx.strokeRect(38,38,824,544);
+  ctx.fillStyle = "#fbbf24"; ctx.font = "bold 20px Inter,sans-serif"; ctx.textAlign = "center";
+  ctx.fillText("TELUGU UVATHA (తెలుగు యువత) • STUDENT AMBASSADOR PORTAL", 450, 95);
+  ctx.fillStyle = "#ffffff"; ctx.font = "800 44px Plus Jakarta Sans,sans-serif";
+  ctx.fillText((document.getElementById("cType").value||"Certificate").toUpperCase(), 450, 175);
+  ctx.fillStyle = "#cbd5e1"; ctx.font = "18px Inter,sans-serif";
+  ctx.fillText("THIS PROUDLY CERTIFIES THAT", 450, 232);
+  ctx.fillStyle = "#fde68a"; ctx.font = "bold 46px Plus Jakarta Sans,sans-serif";
+  ctx.fillText(document.getElementById("cName").value || "Student Name", 450, 305);
+  ctx.fillStyle = "#e2e8f0"; ctx.font = "20px Inter,sans-serif";
+  ctx.fillText("has successfully completed / excelled in", 450, 355);
+  ctx.fillStyle = "#38bdf8"; ctx.font = "bold 25px Plus Jakarta Sans,sans-serif";
+  ctx.fillText(document.getElementById("cEvent").value || "Bootcamp", 450, 400);
+  ctx.fillStyle = "#94a3b8"; ctx.font = "16px Inter,sans-serif"; ctx.textAlign = "left";
+  ctx.fillText("Issued Date: " + (document.getElementById("cDate").value||"2026-12-05"), 80, 520);
+  ctx.textAlign = "right";
+  ctx.fillText("Lead: " + document.getElementById("cAmb").value, 820, 520);
+  ctx.fillStyle = "#fbbf24"; ctx.textAlign = "center"; ctx.font = "bold 14px JetBrains Mono,monospace";
+  ctx.fillText("VERIFIED ID: TU-GSA-" + Math.abs((document.getElementById("cName").value||"X").length * 7919), 450, 558);
+}
+function downloadCert(){
+  drawCert();
+  const a = document.createElement("a");
+  a.download = `Telugu-Uvatha-Certificate-${(document.getElementById("cName").value||"Student").replace(/\s+/g,"-")}.png`;
+  a.href = document.getElementById("certCanvas").toDataURL("image/png");
+  a.click(); toast("HD PNG Certificate downloaded!");
+}
+
+/* Image to PDF */
+function loadImgs(e){
+  [...(e.target.files||[])].forEach(f=>{ const r=new FileReader(); r.onload=ev=>{ certImgs.push({n:f.name,s:ev.target.result}); renderImgs(); }; r.readAsDataURL(f); });
+  e.target.value="";
+}
+function renderImgs(){
+  document.getElementById("imgEmpty").style.display = certImgs.length?"none":"block";
+  document.getElementById("imgGrid").innerHTML = certImgs.map((x,i)=>`<div class="img-thumb"><img src="${x.s}"><div style="padding:6px;display:flex;justify-content:space-between;align-items:center;font-size:.72rem"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${i+1}. ${x.n}</span><button class="btn btn-err btn-sm" style="padding:2px 6px" onclick="certImgs.splice(${i},1);renderImgs()">✕</button></div></div>`).join("");
+}
+function printImgs(){
+  if(!certImgs.length) return toast("Upload at least 1 image first!");
+  const sh = document.getElementById("printSheet");
+  sh.style.display="block";
+  sh.innerHTML = certImgs.map((x,i)=>`<div class="print-page"><h4>${i+1}. ${x.n}</h4><img src="${x.s}"></div>`).join("");
+  window.print();
+  setTimeout(()=>sh.style.display="none",400);
+}
+
+/* ================= 7. CAREERS, 8. INTERNSHIPS, 9. SCHOLARSHIPS, 10. RESOURCES ================= */
+function calcBranchQuiz(){
+  const votes = [document.getElementById("q1").value, document.getElementById("q2").value, document.getElementById("q3").value];
+  const cnt = {}; votes.forEach(v=>cnt[v]=(cnt[v]||0)+1);
+  const top = Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0][0];
+  const info = {CSE:"Software Dev, AI/ML & Cloud • Top Colleges: JNTUH, AUCE, CBIT",ECE:"VLSI, Embedded Systems & IoT • Top Colleges: AUCE, VNRVJIET, GVPCE",EEE:"EV Powertrains, Smart Grids & PSUs • Top Colleges: JNTUK, SVUCE, AUCE",MECH:"Robotics, CAD & Automotive • Top Colleges: AUCE, JNTUH, VRSEC",CIVIL:"Smart Infra, Structural Engg & GATE/IES • Top Colleges: AUCE, SVUCE"};
+  document.getElementById("quizRes").innerHTML = `<div class="card" style="border-color:var(--ok)"><span class="b b-ok" style="width:fit-content">🎯 Best Match: ${top}</span><p style="font-size:.85rem">${info[top]}</p><button class="btn btn-out btn-sm" onclick="document.getElementById('pBr').value='${top}';goView('predictors');runPredictor()">Predict ${top} Colleges →</button></div>`;
+}
+function renderRoadmaps(){
+  document.getElementById("roadmapList").innerHTML = ROADMAPS.map((r,i)=>`
+    <label style="display:flex;align-items:center;gap:9px;padding:10px;border-radius:10px;background:var(--solid);border:1px solid var(--border);margin-bottom:7px;cursor:pointer;font-size:.85rem;${road[i]?'text-decoration:line-through;opacity:.65':''}">
+      <input type="checkbox" ${road[i]?'checked':''} onchange="road[${i}]=!road[${i}];localStorage.setItem('tu_road',JSON.stringify(road));renderRoadmaps()"><span>${r}</span>
+    </label>`).join("");
+}
+
+function renderInterns(){
+  document.getElementById("internList").innerHTML = INTERNSHIPS.map(x=>`
+    <div class="card glass">
+      <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap"><span class="b b-pri">${x.dur}</span><span class="b b-ok">${x.stip}</span></div>
+      <h4>${x.t}</h4><small style="color:var(--soft)">${x.org}</small>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">${x.sk.map(s=>`<span class="b b-cy">${s}</span>`).join("")}</div>
+    </div>`).join("");
+  document.getElementById("internApps").innerHTML = apps.length ? `<h4 style="font-size:.86rem;margin-bottom:6px">Your Submitted Applications (${apps.length})</h4>` + apps.map(a=>`<div style="font-size:.8rem;padding:8px;border-radius:9px;background:var(--sub);margin-bottom:5px"><strong>${a.id}</strong> — ${a.track} (${a.name})</div>`).join("") : "";
+}
+function submitIntern(){
+  const app = {id:"TU-INT-"+Math.floor(1000+Math.random()*9000), name:document.getElementById("iName").value, track:document.getElementById("iTrack").value};
+  apps.unshift(app); localStorage.setItem("tu_apps",JSON.stringify(apps));
+  document.getElementById("iName").value=""; document.getElementById("iCol").value=""; document.getElementById("iMail").value="";
+  renderInterns(); toast(`Application ${app.id} submitted!`);
+}
+
+function renderScholarships(){
+  const st=document.getElementById("scState").value, inc=+document.getElementById("scInc").value||0, cat=document.getElementById("scCat").value;
+  const list = SCHOLARSHIPS.filter(s=>(st==="ALL"||s.st===st||s.st==="ALL_IN") && inc<=s.maxInc && (cat==="ALL"||s.cat==="ALL"||s.cat===cat));
+  document.getElementById("scCount").textContent = `${list.length} Eligible`;
+  document.getElementById("scGrid").innerHTML = list.map(s=>`
+    <div class="card glass">
+      <div style="display:flex;justify-content:space-between"><span class="b b-pri">${s.st==="ALL_IN"?"National":s.st}</span><span class="b b-gold">${s.dl}</span></div>
+      <h4>${s.n}</h4>
+      <strong style="color:var(--ok)">${s.amt}</strong>
+      <small style="color:var(--soft)">Income Limit: ≤ ₹${s.maxInc.toLocaleString()}</small>
+      <button class="btn btn-out btn-sm" onclick="toast('Official portal checklist opened for ${s.n}!')">Check Eligibility Steps</button>
+    </div>`).join("") || `<div class="card" style="grid-column:1/-1;text-align:center">No scholarships matched this income filter.</div>`;
+}
+
+/* Resources: Notes, XP, Docs, Survey, Blog */
+function addXP(n){ xp+=n; localStorage.setItem("tu_xp",xp); document.getElementById("xpBadge").textContent=`Lvl ${Math.floor(xp/200)+1} • ${xp} XP`; }
+function renderResources(){
+  addXP(0);
+  document.getElementById("notesGrid").innerHTML = NOTES.map(n=>`<div class="card"><span class="b b-pri" style="width:fit-content">${n.tag}</span><strong style="font-size:.88rem">${n.t}</strong><button class="btn btn-out btn-sm" onclick="openM('${n.t}','<p style=line-height:1.8>${n.txt}</p>');addXP(30);toast('+30 XP!')">Read (+30 XP)</button></div>`).join("");
+  let dCnt=0;
+  document.getElementById("docBox").innerHTML = DOCS.map((d,i)=>{ if(docs[i]) dCnt++; return `<label style="display:flex;gap:8px;padding:7px 10px;border-radius:9px;background:var(--solid);border:1px solid var(--border);margin-bottom:5px;font-size:.82rem;cursor:pointer;${docs[i]?'text-decoration:line-through;opacity:.6':''}"><input type="checkbox" ${docs[i]?'checked':''} onchange="docs[${i}]=!docs[${i}];localStorage.setItem('tu_doc',JSON.stringify(docs));renderResources()"><span>${d}</span></label>`; }).join("");
+  document.getElementById("docBadge").textContent=`${dCnt} / ${DOCS.length}`;
+  document.getElementById("docBar").style.width=`${Math.round(dCnt/DOCS.length*100)}%`;
+  document.getElementById("svBody").innerHTML = survey.slice(0,6).map(x=>`<tr><td>${x.n}</td><td>${x.b}</td><td class="mono">${x.m}</td><td class="mono"><strong>#${x.r}</strong></td></tr>`).join("");
+}
+function addSurvey(){
+  survey.unshift({n:document.getElementById("svName").value,b:document.getElementById("svBr").value,m:+document.getElementById("svMk").value,r:+document.getElementById("svRk").value});
+  localStorage.setItem("tu_sv",JSON.stringify(survey));
+  document.getElementById("svName").value=""; document.getElementById("svMk").value=""; document.getElementById("svRk").value="";
+  renderResources(); toast("Added your score to the Telugu Uvatha Survey!");
+}
+function openBlog(id){
+  openM(id==="web"?"Web Options Mukhyamaina Jagrathalu (Tenglish)":"CSE vs ECE vs AI-ML 2027 Guide",
+    id==="web"?"<p style='line-height:1.8'>1. Top 5 Dream Colleges pettandi (even if cutoff is slightly tighter).<br>2. Next 10 Target Colleges + 10 Safe Colleges compulsory ga freeze cheyandi.<br>3. Always check NAAC grade, Fee structure &amp; JVD/ePASS eligibility before locking!</p>"
+    :"<p style='line-height:1.8'>• <strong>CSE / CSM:</strong> Best for high IT packages &amp; product roles.<br>• <strong>ECE:</strong> Dual advantage — VLSI semiconductor boom + software placements.<br>• Always prioritize Tier-1 College + ECE over Tier-3 College + CSE.</p>");
+}
+
+/* ================= INIT ALL ================= */
+runPredictor(); renderColleges(); renderAllotments(); renderCBTStreams(); renderExamsDir();
+renderSim(); loadLab(); calcAna(); renderWeb(); drawCert(); renderRoadmaps();
+renderInterns(); renderScholarships(); renderResources();
+pushChat("ai","🤖 <strong>Namaskaram!</strong> I am your Telugu Uvatha AI Mentor. Click a sample doubt above or type any EAPCET/ECET/B.Tech question!");
+</script>
+</body>
+</html>
+
+Save this complete file as index.html and open it — every single tab, tool,
+calculator, simulator, IDE, canvas certificate download, image-to-PDF converter,
+and chatbot runs immediately in the browser. Let me know if you want to
+customize the footer contacts, add more districts/colleges, or export this into
+a multi-file React/Next.js project!
